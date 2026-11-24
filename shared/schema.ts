@@ -13,7 +13,6 @@ const Target = {
   id: z.string().min(1).max(100)
 }
 export const EntryTarget = z.object(Target)
-export type EntryTarget = z.infer<typeof EntryTarget>
 
 /** A team member as a screen shows who did something. */
 export interface Person { id: string, name: string }
@@ -40,14 +39,12 @@ export const CreateScheduleInput = z.object({
   date: z.iso.date(),
   time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use a time such as 09:00')
 })
-export type CreateScheduleInput = z.infer<typeof CreateScheduleInput>
 
 export const ScheduleQuery = z.object({
   type: z.enum(['entry', 'release']),
   collection: z.string().max(100).optional(),
   id: z.string().min(1).max(100)
 })
-export type ScheduleQuery = z.infer<typeof ScheduleQuery>
 
 export interface Schedule {
   id: string
@@ -84,13 +81,10 @@ export const ReviewStatus = z.enum(['pending', 'approved', 'sent-back', 'withdra
 export type ReviewStatus = z.infer<typeof ReviewStatus>
 
 export const SubmitReviewInput = z.object({ ...Target, note: z.string().trim().max(500).optional() })
-export type SubmitReviewInput = z.infer<typeof SubmitReviewInput>
 
 export const ApproveReviewInput = z.object({ comment: z.string().trim().max(1000).optional() })
-export type ApproveReviewInput = z.infer<typeof ApproveReviewInput>
 
 export const SendBackReviewInput = z.object({ comment: z.string().trim().refine(value => value.length >= 1, { message: 'Required', params: { key: 'editorial.errors.required' } }).max(1000) })
-export type SendBackReviewInput = z.infer<typeof SendBackReviewInput>
 
 export interface ReviewRequest {
   id: string
@@ -125,19 +119,14 @@ export const CreateReleaseInput = z.object({
   name: z.string().trim().refine(value => value.length >= 1, { message: 'Required', params: { key: 'editorial.errors.required' } }).max(120),
   description: z.string().trim().max(1000).default('')
 })
-export type CreateReleaseInput = z.infer<typeof CreateReleaseInput>
 
 export const UpdateReleaseInput = CreateReleaseInput
-export type UpdateReleaseInput = z.infer<typeof UpdateReleaseInput>
 
 export const ReleaseListQuery = z.object({ status: ReleaseStatus.optional() })
-export type ReleaseListQuery = z.infer<typeof ReleaseListQuery>
 
 export const AddToReleaseInput = EntryTarget.extend({ action: ReleaseEntryAction.default('publish') })
-export type AddToReleaseInput = z.infer<typeof AddToReleaseInput>
 
 export const PublishReleaseInput = z.object({ note: z.string().trim().max(500).optional() })
-export type PublishReleaseInput = z.infer<typeof PublishReleaseInput>
 
 /** A preview link of a release (SHADE's version-set previews): the frontend, the language, a share link's hours. */
 export const ReleasePreviewInput = z.object({
@@ -145,7 +134,6 @@ export const ReleasePreviewInput = z.object({
   locale: z.string().max(10).optional(),
   shareHours: z.number().int().min(1).max(168).optional()
 })
-export type ReleasePreviewInput = z.infer<typeof ReleasePreviewInput>
 
 export interface ReleaseEntry {
   id: string
@@ -201,7 +189,6 @@ export const TranslationDoneInput = z.object({
   /** A translatable field of the entry, as the entry reads (`title`, `items.0.label`). */
   path: z.string().min(1).max(300)
 })
-export type TranslationDoneInput = z.infer<typeof TranslationDoneInput>
 
 /** An entry's out-of-date fields, per language (as the entry reads: repeater items by position). */
 export interface OutdatedTranslations {
@@ -214,7 +201,6 @@ export const ColumnQuery = z.object({
   ids: z.string().max(40_000).optional(),
   filter: z.enum(['outdated']).optional()
 })
-export type ColumnQuery = z.infer<typeof ColumnQuery>
 
 // ─── Comment threads (KA15) ─────────────────────────────────────────────────────────────────────────────────────
 
@@ -224,13 +210,10 @@ const Body = z.string().trim().refine(value => value.length >= 1, { message: 'Re
 const Mentions = z.array(Id).max(20).default([])
 
 export const CreateThreadInput = z.object({ ...Target, fieldPath: z.string().min(1).max(300).optional(), body: Body, mentions: Mentions })
-export type CreateThreadInput = z.infer<typeof CreateThreadInput>
 
 export const CommentInput = z.object({ body: Body, mentions: Mentions })
-export type CommentInput = z.infer<typeof CommentInput>
 
 export const ResolveInput = z.object({ resolved: z.boolean() })
-export type ResolveInput = z.infer<typeof ResolveInput>
 
 export interface Comment {
   id: string

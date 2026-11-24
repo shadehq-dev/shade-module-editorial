@@ -50,12 +50,6 @@ export async function entryState(ctx: ServiceContext, collection: string, id: st
   }
 }
 
-/** NOT_FOUND is null: an entry gone (or a release) is shown as missing, not as an error. */
-export function goneAsNull(error: unknown): null {
-  if (isShadeError(error) && (error.code === 'NOT_FOUND' || error.code === 'FORBIDDEN' || error.code === 'VALIDATION')) return null
-  throw error
-}
-
 /** Names of team members by id, one query. */
 export function namesOf(ctx: ServiceContext, ids: readonly (string | null | undefined)[]): Promise<Map<string, string>> {
   return teamMemberNames(ctx.db, ids)
