@@ -77,16 +77,16 @@ async function saveDetails() {
     toast.add({ title: t('editorial.releases.saveFailed'), description: apiErrorMessage(cause), color: 'error' })
   }
 }
-async function destroy() {
-  if (!release.value) return
-  const ok = await confirm({ title: t('editorial.releases.deleteTitle', { name: release.value.name }), description: t('editorial.releases.deleteDescription'), confirmLabel: t('editorial.actions.delete'), danger: true })
-  if (!ok) return
-  try {
+const { run: destroyRelease } = useConfirmedAction<{ name: string }>({
+  confirm: item => ({ title: t('editorial.releases.deleteTitle', { name: item.name }), description: t('editorial.releases.deleteDescription'), confirmLabel: t('editorial.actions.delete'), danger: true }),
+  request: async () => {
     await $fetch(`${API}/releases/${id.value}`, { method: 'DELETE' })
     await navigateTo('/plugins/editorial/releases')
-  } catch (cause) {
-    toast.add({ title: t('editorial.releases.deleteFailed'), description: apiErrorMessage(cause), color: 'error' })
-  }
+  },
+  failed: () => t('editorial.releases.deleteFailed')
+})
+function destroy() {
+  if (release.value) void destroyRelease(release.value)
 }
 </script>
 

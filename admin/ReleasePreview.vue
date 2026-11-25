@@ -17,7 +17,6 @@ interface Share { id: string, frontend: string, createdBy: string | null, create
 const API = '/api/plugins/editorial'
 const { t } = useI18n()
 const toast = useToast()
-const confirm = useConfirm()
 const can = useCan()
 
 const { data: frontends } = await useFetch<Frontend[]>('/api/previews/frontends', { key: 'preview-frontends', default: () => [] })
@@ -76,18 +75,16 @@ async function copy() {
   toast.add({ title: t('editorial.previews.copied'), color: 'success' })
 }
 
-async function revoke(id: string) {
-  const ok = await confirm({ title: t('editorial.previews.revokeTitle'), description: t('editorial.previews.revokeDescription'), confirmLabel: t('editorial.previews.revoke'), danger: true })
-  if (!ok) return
-  try {
-    // Who manages releases revokes any of them here; the maker their own through SHADE's own route.
+const { run: revoke } = useConfirmedAction<string>({
+  confirm: () => ({ title: t('editorial.previews.revokeTitle'), description: t('editorial.previews.revokeDescription'), confirmLabel: t('editorial.previews.revoke'), danger: true }),
+  // Who manages releases revokes any of them here; the maker their own through SHADE's own route.
+  request: async (id) => {
     await $fetch(can('editorial.releases.manage') ? `${API}/preview-shares/${id}` : `/api/previews/shares/${id}`, { method: 'DELETE' })
-    toast.add({ title: t('editorial.previews.revokedDone'), color: 'success' })
-    await loadShares()
-  } catch (error) {
-    toast.add({ title: t('editorial.previews.revokeFailed'), description: apiErrorMessage(error), color: 'error' })
-  }
-}
+  },
+  done: () => t('editorial.previews.revokedDone'),
+  failed: () => t('editorial.previews.revokeFailed'),
+  refresh: loadShares
+})
 </script>
 
 <template>
