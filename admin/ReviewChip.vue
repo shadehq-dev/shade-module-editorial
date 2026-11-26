@@ -3,7 +3,7 @@ import type { PluginEntrySlotProps } from '@shadestack/plugin-sdk/shared'
 import type { ReviewRequest } from '../shared/schema'
 
 /**
- * The latest review request of an entry (decision 0012), in the editor's status row: waiting for review, approved, or
+ * The latest review request of an entry (decision editorial:0001), in the editor's status row: waiting for review, approved, or
  * sent back. It opens what the reviewer said (or the note), and *Withdraw* while it waits. Nothing when there is none.
  */
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.

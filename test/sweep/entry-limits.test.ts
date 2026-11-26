@@ -9,7 +9,7 @@ import { PAGES } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, inMinutes, type Actor, type Editorial } from '../testing/instance.ts'
 
 /*
- * Entry limits of custom roles (decision 0006 point 17), as SHADE checks them for the entry another part acts on
+ * Entry limits of custom roles (decision 0010 point 19), as SHADE checks them for the entry another part acts on
  * (`assertMayChangeEntry`): a team member limited to their own pages may view another's, and neither schedule, submit,
  * decide, comment on nor mark translations done on it; on their own page they may.
  */

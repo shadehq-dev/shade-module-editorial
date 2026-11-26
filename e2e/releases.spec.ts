@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { createEntry, PAGES, POSTS, switchOn } from './editorial.ts'
 
 /*
- * Releases (decision 0012): two pages and a post (the fixture's) are added to one release from their editors, and go
+ * Releases (decision editorial:0001): two pages and a post (the fixture's) are added to one release from their editors, and go
  * live together with Publish now on the release's screen.
  */
 

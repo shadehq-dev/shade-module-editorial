@@ -3,7 +3,7 @@ import type { PluginEntrySlotProps } from '@shadestack/plugin-sdk/shared'
 import type { OutdatedTranslations } from '../shared/schema'
 
 /**
- * Per-field translation state (decision 0005 point 7.1) in the entry editor's status row, in short: "2 languages out of
+ * Per-field translation state (decision 0008 point 7.1) in the entry editor's status row, in short: "2 languages out of
  * date"; nothing when every translation is up to date. The fields themselves are in the Translations panel, which
  * shares this request (the same key), so marking one done there shows here at once.
  */

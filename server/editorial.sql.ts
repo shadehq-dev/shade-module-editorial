@@ -3,13 +3,13 @@ import { check, index, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid }
 import { createdAt, id, teamMemberReference } from '@shadestack/plugin-sdk/server'
 
 /*
- * The editorial plugin's tables (SHADE decision 0012, moved out of core in batch E4). Entries are named by their
+ * The editorial plugin's tables (SHADE decision editorial:0001, moved out of core in batch E4). Entries are named by their
  * collection's slug and their id as text, without a foreign key: a collection's tables are core's or another plugin's.
  */
 
 /**
- * Scheduled publishing (decision 0012 points 5–11): an entry published or unpublished, or a release published, at
- * `run_at` by the plugin's keyed job `publish`, as the team member who scheduled it (SHADE's member run, decision 0050
+ * Scheduled publishing (decision editorial:0001 points 1–11): an entry published or unpublished, or a release published, at
+ * `run_at` by the plugin's keyed job `publish`, as the team member who scheduled it (SHADE's member run, decision 0010
  * point 11). At most one pending publish and one pending unpublish per item.
  */
 export const editorialSchedules = pgTable('editorial_schedules', {
@@ -43,7 +43,7 @@ export const editorialSchedules = pgTable('editorial_schedules', {
 ])
 
 /**
- * Review requests (decision 0012 points 12–17): a version of an entry submitted for review, and the reviewer's
+ * Review requests (decision editorial:0001 points 8–17): a version of an entry submitted for review, and the reviewer's
  * decision. At most one pending request per entry.
  */
 export const editorialReviewRequests = pgTable('editorial_review_requests', {
@@ -67,7 +67,7 @@ export const editorialReviewRequests = pgTable('editorial_review_requests', {
 ])
 
 /**
- * Releases (decision 0012 points 18–23): entries published or unpublished together, in one transaction. A release is
+ * Releases (decision editorial:0001 points 14–23): entries published or unpublished together, in one transaction. A release is
  * `open` until it is published; `error` keeps why the last attempt failed.
  */
 export const editorialReleases = pgTable('editorial_releases', {
@@ -105,7 +105,7 @@ export const editorialReleaseEntries = pgTable('editorial_release_entries', {
 ])
 
 /**
- * The translated fields that are out of date (decision 0005 point 7.1): the default language's text of the field
+ * The translated fields that are out of date (decision 0008 point 7.1): the default language's text of the field
  * changed after the translation was last saved or marked as done. One row per entry, language and field; no row means
  * up to date. The field's path names repeater items by their place (`items.0.label`).
  */

@@ -37,7 +37,7 @@ import { editorialReleaseEntries as items, editorialReleases as releases, editor
 import { cancelScheduleJob, endScheduleRun } from './schedule-jobs.ts'
 
 /*
- * Releases (decision 0012 points 18–23): entries published or unpublished together, now or at a set time (a schedule
+ * Releases (decision editorial:0001 points 14–23): entries published or unpublished together, now or at a set time (a schedule
  * whose target is the release), all or nothing: every item goes live in one transaction (SHADE's `publishMany`).
  */
 
@@ -242,7 +242,7 @@ export async function addToRelease(ctx: ServiceContext, releaseId: string, input
   await inTransaction(ctx, async (txCtx) => {
     const tx = txCtx.db
     await lockOpen(tx, release.id)
-    // One open release per entry (decision 0012 point 18): adds of the same entry wait for each other, then look again.
+    // One open release per entry (decision editorial:0001 point 14): adds of the same entry wait for each other, then look again.
     await lockKey(txCtx, `release-item:${collection}:${id}`)
     const taken = await openReleaseOf(tx, collection, id)
     if (taken) throw conflict({ key: 'editorial.errors.alreadyInRelease', params: { release: taken.name } }, `Already in the release "${taken.name}"`)

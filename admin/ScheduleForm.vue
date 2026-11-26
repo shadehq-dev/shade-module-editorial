@@ -2,7 +2,7 @@
 import type { Schedule, ScheduleAction, ScheduleTarget } from '../shared/schema'
 
 /**
- * The schedules of one entry or release and the form to add one (decision 0012): pending ones with *Cancel*, a publish
+ * The schedules of one entry or release and the form to add one (decision editorial:0001): pending ones with *Cancel*, a publish
  * or unpublish at a day and time in the site's time zone, and the last ones that ran with their outcome. Used in the
  * entry editor's Schedule dialog and on a release's screen.
  */

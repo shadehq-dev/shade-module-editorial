@@ -22,7 +22,7 @@ import { actionOn, assertPerson, entryState, namesOf, personOf } from './common.
 import { editorialReviewRequests as requests } from './editorial.sql.ts'
 
 /*
- * Review requests (decision 0012 points 12–17): a writer who may update but not publish submits the latest version of
+ * Review requests (decision editorial:0001 points 8–17): a writer who may update but not publish submits the latest version of
  * an entry; those who may publish it approve (which publishes that version, as the reviewer) or send it back with a
  * comment, which is kept in the entry's review thread too. The AI's own changes are reviewed on SHADE's AI changes
  * screen, not here.
@@ -66,7 +66,7 @@ async function requestsOf(ctx: ServiceContext, rows: readonly Row[]): Promise<Re
 export async function submitForReview(ctx: ServiceContext, input: z.input<typeof SubmitReviewInput>): Promise<ReviewRequest> {
   const { collection, id, note } = parseInput(SubmitReviewInput, input)
   assertCan(ctx.actor, actionOn(collection, 'update'))
-  // Submitting is a change of the entry: within the team member's entry limits (decision 0006 point 17).
+  // Submitting is a change of the entry: within the team member's entry limits (decision 0010 point 19).
   await assertMayChangeEntry(ctx, collection, id, 'update')
   const state = await stateOf(ctx, collection, id)
   if (!state.latestVersionId) throw validation({ key: 'editorial.errors.saveFirst' }, 'Save the entry first')
@@ -97,7 +97,7 @@ async function publishable(ctx: ServiceContext): Promise<string[]> {
   return waiting.map(row => row.collection).filter(slug => can(ctx.actor, actionOn(slug, 'publish')))
 }
 
-/** The pending requests this reviewer may decide, filtered in SQL before any limit (decision 0012 point 14). */
+/** The pending requests this reviewer may decide, filtered in SQL before any limit (decision editorial:0001 point 10). */
 const pendingFor = (collections: readonly string[]) => and(eq(requests.status, 'pending'), inArray(requests.collection, [...collections]))
 
 /** What waits for this reviewer: pending review requests (the oldest 200) of what they may publish, oldest first. Any signed-in team member. */
@@ -139,7 +139,7 @@ async function assertMayDecide(ctx: ServiceContext, row: Row): Promise<void> {
  * - A comment goes to the entry's review thread too. Audit `editorial.reviews.approve`; the publish is the reviewer's.
  */
 export async function approveReview(ctx: ServiceContext, id: string, input: z.input<typeof ApproveReviewInput> = {}): Promise<ReviewRequest> {
-  // Nobody signed in is refused before the request is looked up (decision 0019).
+  // Nobody signed in is refused before the request is looked up (decision 0018).
   assertPerson(ctx)
   const { comment } = parseInput(ApproveReviewInput, input)
   const row = await pendingRow(ctx, id)

@@ -1,6 +1,6 @@
 # Editorial
 
-Editorial work around SHADE's drafts and versions, as a plugin (SHADE decision 0012; moved out of core in batch E4):
+Editorial work around SHADE's drafts and versions, as a plugin (SHADE decision editorial:0001; moved out of core in batch E4):
 scheduled publishing, review requests, releases that go live together, per-field translation state and comment
 threads on entries, with their admin screens and tools for an AI assistant. Core keeps drafts, versions, publishing,
 the comparison, prechecks and previews; this plugin builds on its extension points (`publishMany`, `keptVersions`,
@@ -9,13 +9,13 @@ jobs and member runs).
 
 ## What it does
 
-- **Scheduled publishing** (decision 0012 points 5–11): an entry of a collection with drafts is published or
+- **Scheduled publishing** (decision editorial:0001 points 1–11): an entry of a collection with drafts is published or
   unpublished, or a release published, at a day and time in the site's time zone, in the future and at most a year
   ahead; one pending publish and one pending unpublish per item. A publish keeps the latest version at the moment it
   is scheduled; later edits wait (the schedule says the entry was edited since). Each pending schedule is a keyed job
   `publish` (`entry:<collection>:<id>:<action>` or `release:<id>`) due at its time: scheduling again moves it, cancelling
   takes it back. The job claims its schedule and runs as the team member who scheduled it, with their rights at that
-  moment (SHADE's member run, decision 0050 point 11): someone no longer active, or a role that lost the right, makes it
+  moment (SHADE's member run, decision 0010 point 11): someone no longer active, or a role that lost the right, makes it
   fail, with the reason on the schedule. Scheduling starts the member run, so it takes a signed-in session, never a token.
 - **Review requests** (points 12–17): a team member who may update an entry but not publish it submits its latest
   version, with a note. Those who may publish it see it in Reviews, compare it with what is live, and approve (the
@@ -29,7 +29,7 @@ jobs and member runs).
   `editorial.releases.read` and `editorial.releases.manage` (never the AI, never a plugin), granted to editors.
 - **Kept versions**: the versions its open releases, pending schedules and pending review requests wait to publish
   (`keptVersions`), which SHADE's version retention keeps.
-- **Translation state** (decision 0005 point 7.1): on every save (`entries.entry.saved`, in the language saved) the
+- **Translation state** (decision 0008 point 7.1): on every save (`entries.entry.saved`, in the language saved) the
   plugin compares each translatable text's fingerprint with the last one it saw. A default-language text that changed
   puts that field out of date in every language that has its own text for it; a translation that changed is up to date
   again; *Mark as done* clears one field. Repeater items are named by their place in the list.

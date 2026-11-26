@@ -2,7 +2,7 @@ import * as z from 'zod'
 import { Id } from '@shadestack/plugin-sdk/shared'
 
 /*
- * The editorial plugin's input schemas and answers (SHADE decision 0012, moved out of core in batch E4): scheduled
+ * The editorial plugin's input schemas and answers (SHADE decision editorial:0001, moved out of core in batch E4): scheduled
  * publishing, review requests, releases, translation state and comment threads. Browser-safe: the admin's screens use
  * the types.
  */
@@ -17,7 +17,7 @@ export const EntryTarget = z.object(Target)
 /** A team member as a screen shows who did something. */
 export interface Person { id: string, name: string }
 
-// ─── Scheduled publishing (decision 0012 points 5–11) ───────────────────────────────────────────────────────────
+// ─── Scheduled publishing (decision editorial:0001 points 1–11) ───────────────────────────────────────────────────────────
 
 export const ScheduleAction = z.enum(['publish', 'unpublish'])
 export type ScheduleAction = z.infer<typeof ScheduleAction>
@@ -75,7 +75,7 @@ export interface UpcomingSchedule {
   title: string
 }
 
-// ─── Review requests (decision 0012 points 12–17) ───────────────────────────────────────────────────────────────
+// ─── Review requests (decision editorial:0001 points 8–17) ───────────────────────────────────────────────────────────────
 
 export const ReviewStatus = z.enum(['pending', 'approved', 'sent-back', 'withdrawn', 'superseded'])
 export type ReviewStatus = z.infer<typeof ReviewStatus>
@@ -107,7 +107,7 @@ export interface ReviewRequest {
   decidedAt: string | null
 }
 
-// ─── Releases (decision 0012 points 18–23) ──────────────────────────────────────────────────────────────────────
+// ─── Releases (decision editorial:0001 points 14–23) ──────────────────────────────────────────────────────────────────────
 
 export const ReleaseStatus = z.enum(['open', 'published'])
 export type ReleaseStatus = z.infer<typeof ReleaseStatus>
@@ -181,7 +181,7 @@ export interface ReleaseMembership {
   item: { id: string, action: ReleaseEntryAction }
 }
 
-// ─── Translation state (decision 0005 point 7.1) ────────────────────────────────────────────────────────────────
+// ─── Translation state (decision 0008 point 7.1) ────────────────────────────────────────────────────────────────
 
 export const TranslationDoneInput = z.object({
   /** One of the site's other languages. */

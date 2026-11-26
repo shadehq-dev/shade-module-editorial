@@ -8,7 +8,7 @@ import { markTranslationDone, outdatedOf, translationColumn } from '../../server
 import { MENU, NOTES, PAGES } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, type Editorial } from '../testing/instance.ts'
 
-// Per-field translation state (decision 0005 point 7.1), kept by the plugin from the saves it hears.
+// Per-field translation state (decision 0008 point 7.1), kept by the plugin from the saves it hears.
 describe('out-of-date translations', () => {
   let e: Editorial
   let eva: ServiceContext

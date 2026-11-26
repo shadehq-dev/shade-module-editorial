@@ -3,7 +3,7 @@ import type { PluginEntrySlotProps } from '@shadestack/plugin-sdk/shared'
 import type { Release, ReleaseEntryAction, ReleaseMembership, ReleaseWithItems } from '../shared/schema'
 
 /**
- * Releases from the entry editor (decision 0012): *Add to release* (an open one, or a new one by name; to publish or to
+ * Releases from the entry editor (decision editorial:0001): *Add to release* (an open one, or a new one by name; to publish or to
  * unpublish), or, when the entry is in one, which, with a link and *Remove from release*. For those who manage releases.
  */
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.

@@ -3,7 +3,7 @@ import { withHiddenEnglish } from '@shadestack/e2e/helpers'
 import { PAGES, switchOn } from './editorial.ts'
 
 /*
- * Per-field translation state (decision 0005 point 7.1): a page's Dutch title changes after its English title was
+ * Per-field translation state (decision 0008 point 7.1): a page's Dutch title changes after its English title was
  * saved. The list's Translations column shows EN on the page and its filter finds it; the editor's chip says it in
  * short, and its Translations panel lists the field with the new Dutch text and Mark as done. Saving the English title changed clears it too. The
  * plugin hears saves on the worker, so what it says follows a moment after each save.

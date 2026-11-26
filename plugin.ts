@@ -23,7 +23,7 @@ import { forgetTrashed, noteRestored, noteTrashed } from './server/trash.ts'
 export * from './shared/schema.ts'
 
 /**
- * Editorial work around SHADE's drafts and versions (SHADE decision 0012, moved out of core in batch E4): scheduled
+ * Editorial work around SHADE's drafts and versions (SHADE decision editorial:0001, moved out of core in batch E4): scheduled
  * publishing, review requests, releases that go live together, per-field translation state and comment threads on
  * entries, with their admin screens and MCP tools. Core keeps drafts, versions, publishing and previews; this plugin
  * builds on its extension points (`publishMany`, kept versions, the entry editor's slots, version-set previews, keyed
@@ -35,7 +35,7 @@ export default definePlugin({
   shade: '^0.1.0',
   description: 'Scheduled publishing, review requests, releases, translation state and comment threads for entries.',
 
-  // What it may do (SHADE decision 0008): its admin routes; one keyed job per pending schedule; hearing entries saved
+  // What it may do (SHADE decision 0011): its admin routes; one keyed job per pending schedule; hearing entries saved
   // and deleted (translation state, reviews withdrawn); its pages, widgets and the entry editor's slots.
   capabilities: {
     http: {},
