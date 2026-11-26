@@ -3,7 +3,7 @@ import type { PluginPanelProps } from '@shadestack/plugin-sdk/shared'
 import type { OutdatedTranslations } from '../shared/schema'
 
 /**
- * Per-field translation state (decision 0005 point 7.1), in the entry editor's sidebar beside every collection: the
+ * Per-field translation state (decision 0008 point 7.1), in the entry editor's sidebar beside every collection: the
  * out-of-date fields per language, each with its new text in the default language and *Mark as done* (for those who
  * may update the entry), or that every translation is up to date. It shares its request with the status row's chip.
  */

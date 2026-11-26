@@ -21,7 +21,7 @@ import { editorialOutdatedTranslations as outdated, editorialTextMarks as marks 
 import { fingerprint, hasTranslatable, isEmpty, textsOf } from './texts.ts'
 
 /*
- * Per-field translation state (decision 0005 point 7.1; core's until batch E4). A translated field goes out of date
+ * Per-field translation state (decision 0008 point 7.1; core's until batch E4). A translated field goes out of date
  * when its default-language text changes after the translation was last saved or marked as done; saving that field's
  * translation changed, or marking it as done, brings it up to date again. Collections without drafts keep no versions,
  * so the plugin keeps a fingerprint of each text as it last saw it saved (`editorial_text_marks`, per language) and
@@ -108,7 +108,7 @@ export async function markTranslationDone(ctx: ServiceContext, collection: strin
   assertCan(ctx.actor, actionOn(collection, 'update'))
   const { locale, path } = parseInput(TranslationDoneInput, input)
   const entry = await getEntry(ctx, collection, id)
-  // Within the team member's entry limits (decision 0006 point 17), as a save of its text would be.
+  // Within the team member's entry limits (decision 0010 point 19), as a save of its text would be.
   await assertMayChangeEntry(ctx, collection, entry.id, 'update')
   if (!(await otherLanguages(ctx)).includes(locale)) throw validation({ key: 'editorial.errors.invalidInput' }, 'Invalid input', [{ path: 'locale', message: 'Choose one of the site’s other languages', key: 'editorial.errors.notOtherLanguage' }])
   const fields = fieldsOf(collection)

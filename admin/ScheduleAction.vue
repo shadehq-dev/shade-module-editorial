@@ -4,7 +4,7 @@ import type { Schedule } from '../shared/schema'
 import ScheduleForm from './ScheduleForm.vue'
 
 /**
- * Scheduled publishing from the entry editor (decision 0012): a button next to Publish, for those who may publish the
+ * Scheduled publishing from the entry editor (decision editorial:0001): a button next to Publish, for those who may publish the
  * entry, showing how many are pending, that opens the schedules and the form in a dialog.
  */
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.

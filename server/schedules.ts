@@ -27,7 +27,7 @@ import { getRelease, lockOpen } from './releases.ts'
 import { cancelScheduleJob, endScheduleRun, enqueueScheduleJob } from './schedule-jobs.ts'
 
 /*
- * Scheduled publishing (decision 0012 points 5–11): publish or unpublish an entry, or publish a release, at a time in
+ * Scheduled publishing (decision editorial:0001 points 1–11): publish or unpublish an entry, or publish a release, at a time in
  * the site's time zone. Each pending schedule is a keyed job of the plugin (`schedule-jobs.ts`), run as the team member
  * who scheduled it.
  */
@@ -61,7 +61,7 @@ async function checkTarget(ctx: ServiceContext, target: ScheduleTarget, action: 
   }
   const state = await entryState(ctx, target.collection, target.id, 'editorial.errors.liveNoSchedule', 'Entries of this collection are live when saved: there is nothing to schedule')
   assertCan(ctx.actor, actionFor(target, 'publish'))
-  // Scheduling is publishing: within the team member's entry limits (decision 0006 point 17).
+  // Scheduling is publishing: within the team member's entry limits (decision 0010 point 19).
   await assertMayChangeEntry(ctx, target.collection, target.id, 'publish')
   if (action !== 'publish') return null
   if (!state.latestVersionId) throw validation({ key: 'editorial.errors.nothingToPublish' }, 'Nothing to publish yet: save first')
@@ -87,7 +87,7 @@ function scheduleOf(row: Row, timeZone: string, names: ReadonlyMap<string, strin
 }
 
 /**
- * Schedules a publish or unpublish (decision 0012), from the team member's own session (SHADE's member run).
+ * Schedules a publish or unpublish (decision editorial:0001), from the team member's own session (SHADE's member run).
  * - Permission: the entry's publish permission (a release: `editorial.releases.manage`); NOT_FOUND when it does not
  *   exist; VALIDATION for a collection without drafts, or an unpublish of a release.
  * - The day and time are in the site's time zone; VALIDATION unless they lie in the future, at most a year ahead.
@@ -165,7 +165,7 @@ export async function listSchedules(ctx: ServiceContext, query: z.input<typeof S
  * `editorial.releases.manage`). NOT_FOUND; CONFLICT when it already ran or was canceled. Audit `editorial.schedules.cancel`.
  */
 export async function cancelSchedule(ctx: ServiceContext, id: string): Promise<Schedule> {
-  // Nobody signed in is refused before the schedule is looked up (decision 0019).
+  // Nobody signed in is refused before the schedule is looked up (decision 0018).
   assertPerson(ctx)
   const key = normalizeUuid(id)
   const [row] = key ? await ctx.db.select().from(schedules).where(eq(schedules.id, key)) : []

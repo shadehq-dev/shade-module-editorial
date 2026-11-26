@@ -8,7 +8,7 @@ import { cancelSchedule, createSchedule, listSchedules, listUpcoming } from '../
 import { MENU, NOTES, PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, inMinutes, type Actor, type Editorial } from '../testing/instance.ts'
 
-// Scheduled publishing (decision 0012 points 5–11), on keyed plugin jobs run as the team member (decision 0050 point 11).
+// Scheduled publishing (decision editorial:0001 points 1–11), on keyed plugin jobs run as the team member (decision 0010 point 11).
 describe('scheduled publishing', () => {
   let e: Editorial
   let eva: Actor
@@ -46,7 +46,7 @@ describe('scheduled publishing', () => {
     expect(audit[0]!.summary).toContain('Scheduled')
   })
 
-  it('publishes the version saved when it was scheduled; later edits wait (decision 0012)', async () => {
+  it('publishes the version saved when it was scheduled; later edits wait (decision editorial:0001)', async () => {
     const post = await createEntry(e.as(eva), POSTS, { data: { title: 'Scheduled', slug: 'scheduled', date: '2026-12-01' } })
     const scheduled = await createSchedule(e.as(eva), { target: { type: 'entry', collection: POSTS, id: post.id }, action: 'publish', ...inMinutes(10) })
     expect(scheduled.versionId).toBe(post.meta.latestVersionId)
@@ -132,7 +132,7 @@ describe('scheduled publishing', () => {
     expect((await getEntry(admin, PAGES, kept.id)).meta.status).toBe('draft')
   })
 
-  it('runs with the custom role the team member has then (decision 0006)', async () => {
+  it('runs with the custom role the team member has then (decision 0010)', async () => {
     const actions = ['content.read', `collections.${PAGES}.read`, `collections.${PAGES}.create`, `collections.${PAGES}.update`, `collections.${PAGES}.publish`]
     setCustomRoles([{ key: 'page-publisher', actions }])
     await e.test.db.insert(tables.teamRoles).values({ key: 'page-publisher', name: 'Page publisher' })

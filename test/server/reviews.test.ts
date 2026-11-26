@@ -9,7 +9,7 @@ import { approveReview, countReviewQueue, getReviewQueue, listReviewRequests, se
 import { PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, type Actor, type Editorial } from '../testing/instance.ts'
 
-// Review requests (decision 0012 points 12–17).
+// Review requests (decision editorial:0001 points 8–17).
 describe('review workflows', () => {
   let e: Editorial
   let writer: Actor
@@ -19,7 +19,7 @@ describe('review workflows', () => {
 
   beforeEach(async () => {
     e = await editorialInstance()
-    // A writer role: may edit pages, not publish them (decision 0006).
+    // A writer role: may edit pages, not publish them (decision 0010).
     setCustomRoles([{ key: 'writer', actions: WRITER }])
     await e.test.db.insert(tables.teamRoles).values({ key: 'writer', name: 'Writer' })
     writer = await e.member('Wendy', 'editor', 'writer')
@@ -42,7 +42,7 @@ describe('review workflows', () => {
     await expect(approveReview(asWriter(), request.id)).rejects.toMatchObject({ code: 'FORBIDDEN' })
     expect((await getReviewQueue(asReviewer())).map(item => item.id)).toEqual([request.id])
     expect(await getReviewQueue(asWriter())).toEqual([])
-    // The plugin acting as itself has no review queue (decision 0008).
+    // The plugin acting as itself has no review queue (decision 0011).
     await expect(getReviewQueue(e.plugin())).rejects.toMatchObject({ code: 'UNAUTHORIZED' })
     expect(await countReviewQueue(asReviewer())).toBe(1)
 

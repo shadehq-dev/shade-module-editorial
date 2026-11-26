@@ -10,7 +10,7 @@ function inAmsterdam(minutes: number): { date: string, time: string } {
 }
 
 /*
- * Scheduled publishing (decision 0012): an editor schedules an entry from the button in the entry editor's bar and sees
+ * Scheduled publishing (decision editorial:0001): an editor schedules an entry from the button in the entry editor's bar and sees
  * what is pending; a schedule is cancelled before it runs. The entries are the fixture's. The job that runs a due
  * schedule, as the team member who scheduled it, is proven on Postgres (test/server/schedules.test.ts).
  */

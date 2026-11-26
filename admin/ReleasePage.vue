@@ -7,7 +7,7 @@ import ReleasePreview from './ReleasePreview.vue'
 import ScheduleForm from './ScheduleForm.vue'
 
 /**
- * One release (decision 0012), at /plugins/editorial/releases/:id: what it publishes and unpublishes, *Publish now*
+ * One release (decision editorial:0001), at /plugins/editorial/releases/:id: what it publishes and unpublishes, *Publish now*
  * (all or nothing; when an entry cannot go live, nothing does and the reasons are shown), its preview, a scheduled
  * time, renaming and deleting. Published releases are read-only, as a record.
  */

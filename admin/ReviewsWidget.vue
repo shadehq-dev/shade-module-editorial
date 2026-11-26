@@ -2,7 +2,7 @@
 import type { ReviewRequest } from '../shared/schema'
 
 /**
- * "Waiting for review" on the dashboard (decision 0009 point 22): the first five requests waiting for you, each with who
+ * "Waiting for review" on the dashboard (decision 0012 point 22): the first five requests waiting for you, each with who
  * sent it and when, linked to the queue; or that nothing waits. It was core's dashboard module before E4.
  */
 const { t } = useI18n()

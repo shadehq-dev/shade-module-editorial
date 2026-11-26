@@ -5,7 +5,7 @@ import '../shared/actions'
 import type { Release } from '../shared/schema'
 
 /**
- * Releases (decision 0012), at /plugins/editorial/releases: open ones, with how many entries they hold and when they go
+ * Releases (decision editorial:0001), at /plugins/editorial/releases: open ones, with how many entries they hold and when they go
  * live, and the ones published before. *New release* starts one; entries are added from their editor.
  */
 const API = '/api/plugins/editorial'

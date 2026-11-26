@@ -9,11 +9,11 @@ import { createSchedule, listSchedules } from '../../server/schedules.ts'
 import { MENU, PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, inMinutes, type Editorial } from '../testing/instance.ts'
 
-// Releases (decision 0012 points 18–23), on SHADE's publishMany.
+// Releases (decision editorial:0001 points 14–23), on SHADE's publishMany.
 describe('releases', () => {
   let e: Editorial
   let eva: ServiceContext
-  /** The events the changes wrote (decision 0051): what the plugins hear in `on`. */
+  /** The events the changes wrote (decision 0014): what the plugins hear in `on`. */
   const eventNames = async () => (await e.test.db.select({ name: tables.events.name }).from(tables.events)).map(row => row.name)
 
   beforeEach(async () => {
@@ -60,7 +60,7 @@ describe('releases', () => {
     expect(await releaseOfItem(eva, { collection: PAGES, id: sale.id })).toBeNull()
   })
 
-  it('publishes the version saved when an item was added; later edits wait (decision 0012)', async () => {
+  it('publishes the version saved when an item was added; later edits wait (decision editorial:0001)', async () => {
     const news = await post('Pinned', 'pinned')
     const release = await createRelease(eva, { name: 'Pinned', description: '' })
     const added = await addToRelease(eva, release.id, { collection: POSTS, id: news.id })

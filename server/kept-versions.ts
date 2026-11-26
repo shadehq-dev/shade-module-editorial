@@ -7,7 +7,7 @@ import { editorialReleaseEntries, editorialReleases, editorialReviewRequests, ed
  * retention leaves them however old and `versionsAwaitingPublish` names them: the version kept by an item of an open
  * release, by a pending or running schedule to publish an entry, or by a pending review request. A release's own
  * schedule publishes its items, which are counted already. Ids lowercase, each once (a union). Each is kept only while
- * it is the latest, read with `lockLatestVersion` in the transaction that keeps it (decision 0012 point 3).
+ * it is the latest, read with `lockLatestVersion` in the transaction that keeps it (decision 0008 point 18).
  */
 export const keptVersions: KeptVersions = (db, collection, entryId) => {
   const s = editorialSchedules

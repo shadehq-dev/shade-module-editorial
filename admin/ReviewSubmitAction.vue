@@ -3,7 +3,7 @@ import type { PluginEntrySlotProps } from '@shadestack/plugin-sdk/shared'
 import type { ReviewRequest } from '../shared/schema'
 
 /**
- * "Submit for review" (decision 0012), next to Publish, for a team member who may update the entry but not publish it:
+ * "Submit for review" (decision editorial:0001), next to Publish, for a team member who may update the entry but not publish it:
  * submits the latest saved version with an optional note. With unsaved changes it asks to save first, so what is
  * reviewed is what was typed. Below 2xl it shows its icon; its name stays for screen readers and the tooltip.
  */
