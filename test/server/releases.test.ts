@@ -6,7 +6,7 @@ import { editorialReleaseEntries, editorialReleases, editorialSchedules } from '
 import { releaseSets } from '../../server/previews.ts'
 import { addToRelease, createRelease, deleteRelease, getRelease, listReleases, publishRelease, releaseOfItem, removeFromRelease, updateRelease } from '../../server/releases.ts'
 import { createSchedule, listSchedules } from '../../server/schedules.ts'
-import { PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { MENU, PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, inMinutes, type Editorial } from '../testing/instance.ts'
 
 // Releases (decision 0012 points 18–23), on SHADE's publishMany.
@@ -214,6 +214,21 @@ describe('releases', () => {
     const bot = e.as(await e.member('Bot', 'ai'))
     await expect(listReleases(bot)).rejects.toMatchObject({ code: 'FORBIDDEN' })
     await expect(createRelease(bot, { name: 'By AI' })).rejects.toMatchObject({ code: 'FORBIDDEN' })
+  })
+
+  it('publishes a singleton, such as the website theme, together with pages, and gives it in the preview set', async () => {
+    const sale = await page('Sale', 'sale')
+    const menu = await saveEntry(eva, MENU, '1', { data: { items: [{ label: 'Sale', url: '/sale' }] }, baseVersionId: null })
+    const release = await createRelease(eva, { name: 'Sale look' })
+    await addToRelease(eva, release.id, { collection: PAGES, id: sale.id })
+    const full = await addToRelease(eva, release.id, { collection: MENU, id: '1' })
+    expect(full.items.map(item => [item.collection, item.entryId, item.action, item.status])).toEqual([[PAGES, sale.id, 'publish', 'draft'], [MENU, '1', 'publish', 'draft']])
+    expect(await releaseOfItem(eva, { collection: MENU, id: '1' })).toMatchObject({ release: { id: release.id } })
+    expect(await releaseSets(eva, release.id)).toMatchObject({ items: [{ collection: PAGES, id: sale.id }, { collection: MENU, id: '1', action: 'publish', versionId: menu.meta.latestVersionId }] })
+
+    expect(await publishRelease(eva, release.id)).toMatchObject({ status: 'published', error: null })
+    expect((await getEntry(eva, PAGES, sale.id)).meta.status).toBe('published')
+    expect((await getEntry(eva, MENU, '1')).meta).toMatchObject({ status: 'published', publishedVersionId: menu.meta.latestVersionId })
   })
 
   it('gives an open release as a preview set, read as the link\'s maker; none once it is published or gone', async () => {
