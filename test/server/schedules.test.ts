@@ -5,7 +5,7 @@ import { setCustomRoles, tables } from '@shadestack/plugin-sdk/testing'
 import { editorialSchedules } from '../../server/editorial.sql.ts'
 import { RUNNING_GIVES_UP_MS, runSchedule } from '../../server/schedule-jobs.ts'
 import { cancelSchedule, createSchedule, listSchedules, listUpcoming } from '../../server/schedules.ts'
-import { NOTES, PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { MENU, NOTES, PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, inMinutes, type Actor, type Editorial } from '../testing/instance.ts'
 
 // Scheduled publishing (decision 0012 points 5–11), on keyed plugin jobs run as the team member (decision 0050 point 11).
@@ -88,6 +88,18 @@ describe('scheduled publishing', () => {
     expect(listed[0]!.id).toBe(made.at(-1)!.id)
     expect(new Set(listed.map(schedule => schedule.id)).size).toBe(11)
     expect((await listUpcoming(e.as(eva))).map(item => item.id)).toEqual([made.at(-1)!.id])
+  })
+
+  it('publishes a singleton, such as the website theme, at its time (its id is "1")', async () => {
+    const saved = await saveEntry(e.as(eva), MENU, '1', { data: { items: [{ label: 'Home', url: '/' }] }, baseVersionId: null })
+    const target = { type: 'entry', collection: MENU, id: '1' } as const
+    const schedule = await createSchedule(e.as(eva), { target, action: 'publish', ...inMinutes(10) })
+    expect(schedule).toMatchObject({ status: 'pending', versionId: saved.meta.latestVersionId })
+    expect(await jobs()).toMatchObject([{ key: `entry:${MENU}:1:publish`, finishedAt: null }])
+
+    await e.work(later(11))
+    expect((await getEntry(e.as(eva), MENU, '1')).meta).toMatchObject({ status: 'published', publishedVersionId: saved.meta.latestVersionId })
+    expect((await listSchedules(e.as(eva), target))[0]).toMatchObject({ status: 'done', error: null })
   })
 
   it('refuses times in the past or more than a year ahead, collections without drafts, and team members without the right', async () => {
