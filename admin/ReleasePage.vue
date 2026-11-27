@@ -93,17 +93,7 @@ function destroy() {
 <template>
   <UDashboardPanel id="editorial-release">
     <template #header>
-      <UDashboardNavbar :title="release?.name ?? ''">
-        <template #leading>
-          <UButton
-            icon="i-lucide-arrow-left"
-            color="neutral"
-            variant="ghost"
-            to="/plugins/editorial/releases"
-            :aria-label="t('editorial.releases.back')"
-            :title="t('editorial.releases.back')"
-          />
-        </template>
+      <AdminTopBar :title="release?.name ?? ''">
         <template #right>
           <ReleasePreview v-if="release && release.status === 'open' && release.items.length && can('content.read')" :release="release.id" />
           <template v-if="manage">
@@ -112,7 +102,7 @@ function destroy() {
             <UButton icon="i-lucide-rocket" :label="t('editorial.releases.publishNow')" :loading="publishing" :disabled="!release?.items.length" @click="publishNow" />
           </template>
         </template>
-      </UDashboardNavbar>
+      </AdminTopBar>
     </template>
 
     <template #body>

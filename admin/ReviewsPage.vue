@@ -62,10 +62,7 @@ async function submitDecision() {
 <template>
   <UDashboardPanel id="editorial-reviews">
     <template #header>
-      <UDashboardNavbar :title="t('editorial.reviews.title')">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
+      <AdminTopBar :title="t('editorial.reviews.title')">
         <template #right>
           <UButton
             v-if="can('content.read')"
@@ -76,7 +73,7 @@ async function submitDecision() {
             :label="t('editorial.reviews.aiChanges')"
           />
         </template>
-      </UDashboardNavbar>
+      </AdminTopBar>
     </template>
 
     <template #body>

@@ -44,7 +44,6 @@
       "goesLive": "Gaat live {when}",
       "lastFailed": "Laatste poging mislukt",
       "publishedBy": "Gepubliceerd door {name}, {when}",
-      "back": "Terug naar releases",
       "edit": "Release bewerken",
       "saveFailed": "Kon de release niet bewaren",
       "publishNow": "Nu publiceren",

@@ -44,7 +44,6 @@
       "goesLive": "Goes live {when}",
       "lastFailed": "Last attempt failed",
       "publishedBy": "Published by {name}, {when}",
-      "back": "Back to releases",
       "edit": "Edit release",
       "saveFailed": "Could not save the release",
       "publishNow": "Publish now",
