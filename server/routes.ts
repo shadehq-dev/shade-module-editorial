@@ -21,7 +21,7 @@ import {
 import { countMentions, createThread, deleteComment, editComment, listThreads, mentionable, replyToThread, resolveThread } from './comments.ts'
 import { createReleasePreview, listReleasePreviewShares, revokeReleasePreviewShare } from './previews.ts'
 import { addToRelease, createRelease, deleteRelease, getRelease, listReleases, publishRelease, releaseOfItem, removeFromRelease, updateRelease } from './releases.ts'
-import { approveReview, countReviewQueue, getReviewQueue, listReviewRequests, sendBackReview, submitForReview, withdrawReview } from './reviews.ts'
+import { approveReview, countReviewQueue, getReviewQueue, listReviewRequests, reviewInbox, sendBackReview, submitForReview, withdrawReview } from './reviews.ts'
 import { cancelSchedule, createSchedule, listSchedules, listUpcoming } from './schedules.ts'
 import { markTranslationDone, outdatedOf, translationColumn } from './translations.ts'
 
@@ -49,6 +49,7 @@ export const routes: PluginRoute[] = [
   // ── Review requests ──
   { method: 'GET', path: '/reviews', doc: { summary: 'The review requests waiting for you, oldest first' }, handler: ctx => getReviewQueue(ctx) },
   { method: 'GET', path: '/reviews/count', doc: { summary: 'How many review requests wait for you' }, handler: async ctx => ({ count: await countReviewQueue(ctx) }) },
+  { method: 'GET', path: '/reviews/inbox', doc: { summary: 'The newest review requests waiting for you, as SHADE\'s Inbox lists them' }, handler: ctx => reviewInbox(ctx) },
   { method: 'GET', path: '/reviews/for', doc: { summary: 'The review requests of one entry, newest first', query: EntryTarget }, handler: (ctx, request) => listReviewRequests(ctx, entryQuery(request)) },
   { method: 'POST', path: '/reviews', doc: { summary: 'Submits the latest version of an entry for review', body: SubmitReviewInput }, handler: (ctx, request) => submitForReview(ctx, request.body as never) },
   { method: 'POST', path: '/reviews/:id/approve', doc: { summary: 'Approves a review request: publishes the submitted version', body: ApproveReviewInput }, handler: (ctx, request) => approveReview(ctx, param(request, 'id'), (request.body ?? {}) as never) },

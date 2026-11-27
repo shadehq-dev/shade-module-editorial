@@ -43,8 +43,9 @@ jobs and member runs).
 ## In the admin
 
 - **Reviews** (`/plugins/editorial/reviews`) and **Releases** (`/plugins/editorial/releases`, one release at
-  `/plugins/editorial/releases/:id`), in the sidebar; the Reviews entry's badge counts the requests waiting for you
-  and the open threads that mention you.
+  `/plugins/editorial/releases/:id`), in the sidebar's Content; the Reviews entry's badge counts the requests waiting
+  for you and the open threads that mention you. The requests are also an inbox source (`GET /reviews/count` and
+  `GET /reviews/inbox`, the newest 20 you may decide), so they show in the admin's Inbox.
 - Dashboard widgets **Waiting for review** and **Scheduled and waiting**.
 - In the entry editor: **Schedule** (for those who may publish), **Add to release** (for those who manage releases)
   and **Submit for review** (for those who may update but not publish) next to Publish; the release, the review's

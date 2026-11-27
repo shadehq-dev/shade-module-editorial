@@ -5,7 +5,7 @@ import { createEntry, deleteEntry, getEntry, publishEntry, saveEntry, type Servi
 import { setCustomRoles, tables } from '@shadestack/plugin-sdk/testing'
 import { listThreads } from '../../server/comments.ts'
 import { editorialReviewRequests } from '../../server/editorial.sql.ts'
-import { approveReview, countReviewQueue, getReviewQueue, listReviewRequests, sendBackReview, submitForReview, withdrawReview } from '../../server/reviews.ts'
+import { approveReview, countReviewQueue, getReviewQueue, listReviewRequests, reviewInbox, sendBackReview, submitForReview, withdrawReview } from '../../server/reviews.ts'
 import { PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, type Actor, type Editorial } from '../testing/instance.ts'
 
@@ -45,6 +45,9 @@ describe('review workflows', () => {
     // The plugin acting as itself has no review queue (decision 0011).
     await expect(getReviewQueue(e.plugin())).rejects.toMatchObject({ code: 'UNAUTHORIZED' })
     expect(await countReviewQueue(asReviewer())).toBe(1)
+    // SHADE's Inbox lists it for the reviewer only.
+    expect((await reviewInbox(asReviewer())).items).toEqual([{ id: request.id, title: 'Opening hours daily', detail: 'Wendy: Ready', at: request.createdAt, to: '/plugins/editorial/reviews' }])
+    expect((await reviewInbox(asWriter())).items).toEqual([])
 
     // Edited after submitting: approving still publishes the reviewed version.
     await saveEntry(asWriter(), PAGES, entry.id, { data: { ...v2.data, title: 'Open daily, not on Sunday' }, baseVersionId: v2.meta.latestVersionId })
