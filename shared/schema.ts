@@ -17,7 +17,7 @@ export const EntryTarget = z.object(Target)
 /** A team member as a screen shows who did something. */
 export interface Person { id: string, name: string }
 
-// ─── Scheduled publishing (decision editorial:0001 points 1–11) ───────────────────────────────────────────────────────────
+// ─── Scheduled publishing (decision editorial:0001 points 1–7) ───────────────────────────────────────────────────────────
 
 export const ScheduleAction = z.enum(['publish', 'unpublish'])
 export type ScheduleAction = z.infer<typeof ScheduleAction>
@@ -75,7 +75,7 @@ export interface UpcomingSchedule {
   title: string
 }
 
-// ─── Review requests (decision editorial:0001 points 8–17) ───────────────────────────────────────────────────────────────
+// ─── Review requests (decision editorial:0001 points 8–13) ───────────────────────────────────────────────────────────────
 
 export const ReviewStatus = z.enum(['pending', 'approved', 'sent-back', 'withdrawn', 'superseded'])
 export type ReviewStatus = z.infer<typeof ReviewStatus>
@@ -107,7 +107,7 @@ export interface ReviewRequest {
   decidedAt: string | null
 }
 
-// ─── Releases (decision editorial:0001 points 14–23) ──────────────────────────────────────────────────────────────────────
+// ─── Releases (decision editorial:0001 points 14–19) ──────────────────────────────────────────────────────────────────────
 
 export const ReleaseStatus = z.enum(['open', 'published'])
 export type ReleaseStatus = z.infer<typeof ReleaseStatus>

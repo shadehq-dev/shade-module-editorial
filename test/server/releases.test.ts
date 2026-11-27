@@ -9,7 +9,7 @@ import { createSchedule, listSchedules } from '../../server/schedules.ts'
 import { MENU, PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, inMinutes, type Editorial } from '../testing/instance.ts'
 
-// Releases (decision editorial:0001 points 14–23), on SHADE's publishMany.
+// Releases (decision editorial:0001 points 14–19), on SHADE's publishMany.
 describe('releases', () => {
   let e: Editorial
   let eva: ServiceContext

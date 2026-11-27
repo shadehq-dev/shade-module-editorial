@@ -9,7 +9,7 @@ import { approveReview, countReviewQueue, getReviewQueue, listReviewRequests, se
 import { PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, type Actor, type Editorial } from '../testing/instance.ts'
 
-// Review requests (decision editorial:0001 points 8–17).
+// Review requests (decision editorial:0001 points 8–13).
 describe('review workflows', () => {
   let e: Editorial
   let writer: Actor

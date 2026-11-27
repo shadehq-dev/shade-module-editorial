@@ -8,7 +8,7 @@ import { cancelSchedule, createSchedule, listSchedules, listUpcoming } from '../
 import { MENU, NOTES, PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
 import { editorialInstance, inMinutes, type Actor, type Editorial } from '../testing/instance.ts'
 
-// Scheduled publishing (decision editorial:0001 points 1–11), on keyed plugin jobs run as the team member (decision 0010 point 11).
+// Scheduled publishing (decision editorial:0001 points 1–7), on keyed plugin jobs run as the team member (decision 0010 point 11).
 describe('scheduled publishing', () => {
   let e: Editorial
   let eva: Actor

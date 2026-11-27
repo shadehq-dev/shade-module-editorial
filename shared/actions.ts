@@ -3,7 +3,7 @@ import type { CollectionAction } from '@shadestack/plugin-sdk/shared'
 /**
  * The plugin's permission names, each with its classes (decision 0010), registered at runtime by the loader (manifest
  * `permissions`). Scheduling, reviews, translation state and comments use the collections' own actions (read, update,
- * publish); releases have their own, as core's had (decision editorial:0001 points 14–23), never held by the AI or a plugin.
+ * publish); releases have their own, as core's had (decision editorial:0001 points 14–19), never held by the AI or a plugin.
  */
 export const EDITORIAL_ACTIONS = {
   /** See the releases and what is in them. */
