@@ -34,8 +34,15 @@ test('a writer submits for review, a reviewer sends back and then approves', asy
   await expect(wendy.getByTestId('review-status')).toContainText('Waiting for review')
   expect((await wendy.request.post(`/api/collections/${PAGES}/${id}/publish`, { data: {} })).status()).toBe(403)
 
+  // What waits for the reviewer is in the Inbox, under Reviews, with who asked and why; it opens the reviews.
+  await page.goto('/inbox?source=editorial%3Areviews')
+  await expect(page.getByTestId('inbox-see-all')).toHaveAttribute('href', '/plugins/editorial/reviews')
+  const waiting = page.getByTestId('inbox-list').getByRole('link', { name: new RegExp(title) })
+  await expect(waiting).toContainText('Wendy Writer: Ready for the weekend', { timeout: 15_000 })
+  await waiting.click()
+  await expect(page).toHaveURL(/\/plugins\/editorial\/reviews$/)
+
   // The reviewer sends it back.
-  await page.goto('/plugins/editorial/reviews')
   const card = page.getByTestId(`review-${id}`)
   await expect(card.getByText('Ready for the weekend')).toBeVisible({ timeout: 15_000 })
   await card.getByRole('button', { name: 'Compare' }).click()
