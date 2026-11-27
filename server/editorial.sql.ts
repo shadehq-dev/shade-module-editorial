@@ -8,7 +8,7 @@ import { createdAt, id, teamMemberReference } from '@shadestack/plugin-sdk/serve
  */
 
 /**
- * Scheduled publishing (decision editorial:0001 points 1–11): an entry published or unpublished, or a release published, at
+ * Scheduled publishing (decision editorial:0001 points 1–7): an entry published or unpublished, or a release published, at
  * `run_at` by the plugin's keyed job `publish`, as the team member who scheduled it (SHADE's member run, decision 0010
  * point 11). At most one pending publish and one pending unpublish per item.
  */
@@ -43,7 +43,7 @@ export const editorialSchedules = pgTable('editorial_schedules', {
 ])
 
 /**
- * Review requests (decision editorial:0001 points 8–17): a version of an entry submitted for review, and the reviewer's
+ * Review requests (decision editorial:0001 points 8–13): a version of an entry submitted for review, and the reviewer's
  * decision. At most one pending request per entry.
  */
 export const editorialReviewRequests = pgTable('editorial_review_requests', {
@@ -67,7 +67,7 @@ export const editorialReviewRequests = pgTable('editorial_review_requests', {
 ])
 
 /**
- * Releases (decision editorial:0001 points 14–23): entries published or unpublished together, in one transaction. A release is
+ * Releases (decision editorial:0001 points 14–19): entries published or unpublished together, in one transaction. A release is
  * `open` until it is published; `error` keeps why the last attempt failed.
  */
 export const editorialReleases = pgTable('editorial_releases', {

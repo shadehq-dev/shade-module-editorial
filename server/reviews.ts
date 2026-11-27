@@ -22,7 +22,7 @@ import { actionOn, assertPerson, entryState, namesOf, personOf } from './common.
 import { editorialReviewRequests as requests } from './editorial.sql.ts'
 
 /*
- * Review requests (decision editorial:0001 points 8–17): a writer who may update but not publish submits the latest version of
+ * Review requests (decision editorial:0001 points 8–13): a writer who may update but not publish submits the latest version of
  * an entry; those who may publish it approve (which publishes that version, as the reviewer) or send it back with a
  * comment, which is kept in the entry's review thread too. The AI's own changes are reviewed on SHADE's AI changes
  * screen, not here.

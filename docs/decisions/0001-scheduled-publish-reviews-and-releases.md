@@ -31,8 +31,9 @@ README.
 3. **One of each per item**: at most one pending publish and one pending unpublish; scheduling again replaces the
    pending one. Both together make "live from … until …".
 4. **What is published is the version saved when it was scheduled.** Later edits are not part of it: the entry editor
-   marks the schedule "edited since", and scheduling again takes the newer version. The website's theme is a singleton
-   with drafts ([website:0001](https://github.com/shadehq-dev/shade-plugin-website/blob/main/docs/decisions/0001-website-editing-is-an-official-plugin.md)
+   marks the schedule "edited since", and scheduling again takes the newer version.
+   The plugin builds on core's `versionsAwaitingPublish`: it names the versions that wait through `keptVersions`, so a
+   later save or a purge never takes one away. The website's theme is a singleton with drafts ([website:0001](https://github.com/shadehq-dev/shade-plugin-website/blob/main/docs/decisions/0001-website-editing-is-an-official-plugin.md)
    point 5), so it shares this workflow: it is scheduled and put in a release like a page.
 5. **It runs as the team member who scheduled it, with their rights at that moment** (their custom role then included).
    The scheduled-publish schedule itself runs as the system ([0010](https://github.com/shadehq-dev/shade/blob/main/docs/decisions/0010-permissions.md)
@@ -72,7 +73,8 @@ README.
 16. **All or nothing.** Publishing a release publishes and unpublishes every item in one transaction, through core's
     `publishMany` (the publish services' nested transactions become savepoints). When one item cannot go live (required
     fields empty, missing alt text, no permission, deleted), nothing goes live and the release lists which items failed
-    and why. Rebuilds and plugin hooks run once, after the commit. Each item's prechecks run before that transaction.
+    and why. Rebuilds and plugin hooks run once, after the commit. Each item's prechecks (core's `publishPrechecks`, which the plugin builds
+    on) run before that transaction.
 17. **Now or at a set time.** Publish now, or a time through a keyed job (point 6), run as the team member who scheduled
     it with their rights then; when it fails, the release stays open with the reason. Deleting a release cancels its
     job. A release's preview is a version set core shows through the plugin's `previewSets`

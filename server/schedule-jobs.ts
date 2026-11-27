@@ -6,7 +6,7 @@ import { editorialSchedules as schedules } from './editorial.sql.ts'
 import { publishRelease } from './releases.ts'
 
 /*
- * The job behind every pending schedule (decision editorial:0001 points 1–11, on keyed plugin jobs since batch E4): one waiting
+ * The job behind every pending schedule (decision editorial:0001 points 1–7, on keyed plugin jobs): one waiting
  * job `publish` per entry and action (`entry:<collection>:<id>:<action>`) or per release (`release:<id>`), due at the
  * schedule's time. Scheduling again replaces it (the same key), canceling takes it back. It claims its schedule, runs as
  * the team member who scheduled it with their rights at that moment (SHADE's member run, decision 0010 point 11), and
