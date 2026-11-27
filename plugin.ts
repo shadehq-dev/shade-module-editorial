@@ -81,8 +81,8 @@ export default definePlugin({
       { path: '/plugins/editorial/releases/:id', name: 'editorial-release', file: 'admin/ReleasePage.vue' }
     ],
     sidebar: [
-      { label: 'editorial.sidebar.reviews', icon: 'i-lucide-list-checks', to: '/plugins/editorial/reviews', requires: 'content.read', badge: '/badge' },
-      { label: 'editorial.sidebar.releases', icon: 'i-lucide-package', to: '/plugins/editorial/releases', requires: 'editorial.releases.read' }
+      { label: 'editorial.sidebar.reviews', icon: 'i-lucide-list-checks', to: '/plugins/editorial/reviews', requires: 'content.read', badge: '/badge', section: 'inbox' },
+      { label: 'editorial.sidebar.releases', icon: 'i-lucide-package', to: '/plugins/editorial/releases', requires: 'editorial.releases.read', section: 'content' }
     ],
     widgets: [
       { id: 'waiting-for-review', label: 'editorial.widgets.reviews', description: 'editorial.widgets.reviewsDescription', file: 'admin/ReviewsWidget.vue', requires: 'content.read', size: 'medium', sizes: ['small', 'medium'] },
