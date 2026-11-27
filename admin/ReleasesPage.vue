@@ -30,10 +30,7 @@ const { busy, run: create } = useApiAction(async () => {
 <template>
   <UDashboardPanel id="editorial-releases">
     <template #header>
-      <UDashboardNavbar :title="t('editorial.releases.title')">
-        <template #leading>
-          <UDashboardSidebarCollapse />
-        </template>
+      <AdminTopBar :title="t('editorial.releases.title')">
         <template #right>
           <UButton
             v-if="can('editorial.releases.manage')"
@@ -42,7 +39,7 @@ const { busy, run: create } = useApiAction(async () => {
             @click="creating = true; name = ''; description = ''"
           />
         </template>
-      </UDashboardNavbar>
+      </AdminTopBar>
     </template>
 
     <template #body>
