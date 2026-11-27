@@ -81,8 +81,12 @@ export default definePlugin({
       { path: '/plugins/editorial/releases/:id', name: 'editorial-release', file: 'admin/ReleasePage.vue' }
     ],
     sidebar: [
-      { label: 'editorial.sidebar.reviews', icon: 'i-lucide-list-checks', to: '/plugins/editorial/reviews', requires: 'content.read', badge: '/badge', section: 'inbox' },
+      { label: 'editorial.sidebar.reviews', icon: 'i-lucide-list-checks', to: '/plugins/editorial/reviews', requires: 'content.read', badge: '/badge', section: 'content' },
       { label: 'editorial.sidebar.releases', icon: 'i-lucide-package', to: '/plugins/editorial/releases', requires: 'editorial.releases.read', section: 'content' }
+    ],
+    // What waits: the review requests this reviewer may decide, in SHADE's Inbox.
+    inbox: [
+      { id: 'reviews', label: 'editorial.sidebar.reviews', icon: 'i-lucide-list-checks', requires: 'content.read', count: '/reviews/count', items: '/reviews/inbox', to: '/plugins/editorial/reviews' }
     ],
     widgets: [
       { id: 'waiting-for-review', label: 'editorial.widgets.reviews', description: 'editorial.widgets.reviewsDescription', file: 'admin/ReviewsWidget.vue', requires: 'content.read', size: 'medium', sizes: ['small', 'medium'] },

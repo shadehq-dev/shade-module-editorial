@@ -42,6 +42,7 @@ describe('the plugin\'s routes, swept for access', () => {
     'POST /schedules/:id/cancel': () => ({ params: { id: ids.schedule! } }),
     'GET /reviews': () => ({}),
     'GET /reviews/count': () => ({}),
+    'GET /reviews/inbox': () => ({}),
     'GET /reviews/for': () => ({ query: entry() }),
     'POST /reviews': () => ({ body: entry() }),
     'POST /reviews/:id/approve': () => ({ params: { id: ids.review! }, body: {} }),
@@ -76,6 +77,7 @@ describe('the plugin\'s routes, swept for access', () => {
     'GET /schedules/upcoming': [],
     'GET /reviews': [],
     'GET /reviews/count': { count: 0 },
+    'GET /reviews/inbox': { items: [] },
     'GET /badge': { count: 0 },
     'GET /mentionable': expect.any(Array)
   }

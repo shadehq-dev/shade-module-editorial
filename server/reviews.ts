@@ -14,6 +14,7 @@ import {
   recordAudit,
   teamMemberIdOf,
   validation,
+  type PluginInboxItems,
   type ServiceContext
 } from '@shadestack/plugin-sdk/server'
 import { ApproveReviewInput, EntryTarget, SendBackReviewInput, SubmitReviewInput, type ReviewRequest, type ReviewStatus } from '../shared/schema.ts'
@@ -115,6 +116,22 @@ export async function countReviewQueue(ctx: ServiceContext): Promise<number> {
   if (!collections.length) return 0
   const [row] = await ctx.db.select({ total: count() }).from(requests).where(pendingFor(collections))
   return row?.total ?? 0
+}
+
+/**
+ * The newest 20 requests waiting for this reviewer, for SHADE's Inbox (the `admin.inbox` source): the entry's title,
+ * who submitted it and their note, each opening the review queue. Any signed-in team member.
+ */
+export async function reviewInbox(ctx: ServiceContext): Promise<PluginInboxItems> {
+  assertPerson(ctx)
+  const collections = await publishable(ctx)
+  const rows = collections.length ? await ctx.db.select().from(requests).where(pendingFor(collections)).orderBy(desc(requests.createdAt)).limit(20) : []
+  return {
+    items: (await requestsOf(ctx, rows)).map((request) => {
+      const detail = [request.submittedBy?.name, request.note].filter(Boolean).join(': ')
+      return { id: request.id, title: request.title || request.collection, ...(detail ? { detail } : {}), at: request.createdAt, to: '/plugins/editorial/reviews' }
+    })
+  }
 }
 
 async function pendingRow(ctx: ServiceContext, id: string): Promise<Row> {
