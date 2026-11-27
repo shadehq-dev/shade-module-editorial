@@ -37,7 +37,7 @@ import { editorialReleaseEntries as items, editorialReleases as releases, editor
 import { cancelScheduleJob, endScheduleRun } from './schedule-jobs.ts'
 
 /*
- * Releases (decision editorial:0001 points 14–23): entries published or unpublished together, now or at a set time (a schedule
+ * Releases (decision editorial:0001 points 14–19): entries published or unpublished together, now or at a set time (a schedule
  * whose target is the release), all or nothing: every item goes live in one transaction (SHADE's `publishMany`).
  */
 

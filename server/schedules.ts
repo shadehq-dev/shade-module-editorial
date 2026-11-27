@@ -27,7 +27,7 @@ import { getRelease, lockOpen } from './releases.ts'
 import { cancelScheduleJob, endScheduleRun, enqueueScheduleJob } from './schedule-jobs.ts'
 
 /*
- * Scheduled publishing (decision editorial:0001 points 1–11): publish or unpublish an entry, or publish a release, at a time in
+ * Scheduled publishing (decision editorial:0001 points 1–7): publish or unpublish an entry, or publish a release, at a time in
  * the site's time zone. Each pending schedule is a keyed job of the plugin (`schedule-jobs.ts`), run as the team member
  * who scheduled it.
  */
