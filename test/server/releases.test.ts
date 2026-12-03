@@ -14,7 +14,7 @@ describe('releases', () => {
   let e: Editorial
   let eva: ServiceContext
   /** The events the changes wrote (decision 0014): what the plugins hear in `on`. */
-  const eventNames = async () => (await e.test.db.select({ name: tables.events.name }).from(tables.events)).map(row => row.name)
+  const eventNames = async () => (await e.test.owner.select({ name: tables.events.name }).from(tables.events)).map(row => row.name)
 
   beforeEach(async () => {
     e = await editorialInstance()
@@ -49,7 +49,7 @@ describe('releases', () => {
     expect((await getEntry(eva, PAGES, winter.id)).meta.status).toBe('draft')
     expect((await getEntry(eva, POSTS, news.id)).meta.status).toBe('published')
     expect(await eventNames()).toEqual(expect.arrayContaining(['entries.entry.published', 'entries.entry.unpublished']))
-    const audit = await e.test.db.select().from(tables.auditLog)
+    const audit = await e.test.owner.select().from(tables.auditLog)
     expect(audit.map(entry => entry.action)).toEqual(expect.arrayContaining(['editorial.releases.create', 'editorial.releases.add', 'editorial.releases.publish', `collections.${PAGES}.publish`, `collections.${POSTS}.publish`]))
     expect(audit.find(entry => entry.action === `collections.${PAGES}.publish` && entry.targetId === sale.id)?.summary).toContain('Release "Spring campaign": Campaign start')
 
@@ -75,7 +75,7 @@ describe('releases', () => {
   it('publishes nothing when one item cannot go live, and says which and why', async () => {
     // May publish pages, not posts.
     setCustomRoles([{ key: 'page-publisher', actions: ['content.read', `collections.${PAGES}.read`, `collections.${PAGES}.create`, `collections.${PAGES}.update`, `collections.${PAGES}.publish`, `collections.${POSTS}.read`, 'editorial.releases.read', 'editorial.releases.manage'] }])
-    await e.test.db.insert(tables.teamRoles).values({ key: 'page-publisher', name: 'Page publisher' })
+    await e.test.owner.insert(tables.teamRoles).values({ key: 'page-publisher', name: 'Page publisher' })
     const asPia = e.as(await e.member('Pia', 'editor', 'page-publisher'))
     const opening = await page('Opening', 'opening')
     const gone = await page('Gone soon', 'gone-soon')
@@ -133,19 +133,19 @@ describe('releases', () => {
   /** `ctx` whose next transaction starts only after `change` ran: what another request committed meanwhile. */
   const meanwhile = (ctx: ServiceContext, change: () => Promise<unknown>): ServiceContext => {
     let done = false
-    const db = Object.create(e.test.db, {
+    const db = Object.create(e.test.owner, {
       transaction: { value: async (run: (tx: unknown) => Promise<unknown>, config?: unknown) => {
         if (!done) {
           done = true
           await change()
         }
-        return e.test.db.transaction(run as never, config as never)
+        return e.test.owner.transaction(run as never, config as never)
       } }
-    }) as typeof e.test.db
+    }) as typeof e.test.owner
     return Object.create(ctx, { db: { value: db } }) as ServiceContext
   }
-  const publishedMeanwhile = (id: string) => () => e.test.db.update(editorialReleases).set({ status: 'published', publishedAt: new Date() }).where(eq(editorialReleases.id, id))
-  const reopen = (id: string) => e.test.db.update(editorialReleases).set({ status: 'open', publishedAt: null }).where(eq(editorialReleases.id, id))
+  const publishedMeanwhile = (id: string) => () => e.test.owner.update(editorialReleases).set({ status: 'published', publishedAt: new Date() }).where(eq(editorialReleases.id, id))
+  const reopen = (id: string) => e.test.owner.update(editorialReleases).set({ status: 'open', publishedAt: null }).where(eq(editorialReleases.id, id))
 
   it('never deletes, adds to or takes from a release published meanwhile', async () => {
     const one = await page('Later', 'later')
@@ -169,14 +169,14 @@ describe('releases', () => {
     await expect(createSchedule(meanwhile(eva, publishedMeanwhile(release.id)), { target, action: 'publish', ...inMinutes(10) })).rejects.toMatchObject({ code: 'CONFLICT' })
     await reopen(release.id)
     await expect(createSchedule(meanwhile(eva, () => deleteRelease(eva, release.id)), { target, action: 'publish', ...inMinutes(10) })).rejects.toMatchObject({ code: 'NOT_FOUND' })
-    expect(await e.test.db.select().from(editorialSchedules)).toEqual([])
+    expect(await e.test.owner.select().from(editorialSchedules)).toEqual([])
   })
 
   it('keeps an item in one open release when two adds race', async () => {
     const one = await page('Race', 'race')
     const first = await createRelease(eva, { name: 'First' })
     const second = await createRelease(eva, { name: 'Second' })
-    const racing = meanwhile(eva, () => e.test.db.insert(editorialReleaseEntries).values({ releaseId: first.id, collection: PAGES, entryId: one.id, action: 'unpublish' }))
+    const racing = meanwhile(eva, () => e.test.owner.insert(editorialReleaseEntries).values({ releaseId: first.id, collection: PAGES, entryId: one.id, action: 'unpublish' }))
     await expect(addToRelease(racing, second.id, { collection: PAGES, id: one.id, action: 'unpublish' })).rejects.toMatchObject({ code: 'CONFLICT' })
     expect((await getRelease(eva, second.id)).items).toEqual([])
     // An id that is no uuid finds nothing, as an unknown one: NOT_FOUND, never a database error.
@@ -190,7 +190,7 @@ describe('releases', () => {
     await addToRelease(eva, release.id, { collection: PAGES, id: one.id })
     const schedule = await createSchedule(eva, { target: { type: 'release', id: release.id }, action: 'publish', ...inMinutes(10) })
     // The job claimed it and then stopped before it could record the outcome.
-    await e.test.db.update(editorialSchedules).set({ status: 'running', claimedAt: new Date() }).where(eq(editorialSchedules.id, schedule.id))
+    await e.test.owner.update(editorialSchedules).set({ status: 'running', claimedAt: new Date() }).where(eq(editorialSchedules.id, schedule.id))
     await publishRelease(eva, release.id)
     expect((await listSchedules(eva, { type: 'release', id: release.id }))[0]).toMatchObject({ status: 'done' })
   })

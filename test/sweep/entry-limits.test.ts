@@ -23,7 +23,7 @@ describe('entry limits', () => {
     e = await editorialInstance()
     const verbs = ['read', 'create', 'update', 'publish'].map(verb => `collections.${PAGES}.${verb}`)
     setCustomRoles([{ key: 'own-pages', actions: ['content.read', ...verbs], entryLimits: { [PAGES]: 'own' } }])
-    await e.test.db.insert(tables.teamRoles).values({ key: 'own-pages', name: 'Own pages' })
+    await e.test.owner.insert(tables.teamRoles).values({ key: 'own-pages', name: 'Own pages' })
     olga = await e.member('Olga', 'editor', 'own-pages')
     const eva = e.as(await e.member('Eva'))
     const page = await createEntry(eva, PAGES, { data: { title: 'Over ons', slug: 'over-ons' } })

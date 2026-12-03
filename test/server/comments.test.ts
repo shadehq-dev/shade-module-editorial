@@ -18,7 +18,7 @@ describe('comment threads', () => {
   beforeEach(async () => {
     e = await editorialInstance()
     setCustomRoles([{ key: 'reader', actions: ['content.read', `collections.${PAGES}.read`] }])
-    await e.test.db.insert(tables.teamRoles).values({ key: 'reader', name: 'Reader' })
+    await e.test.owner.insert(tables.teamRoles).values({ key: 'reader', name: 'Reader' })
     eva = await e.member('Eva')
     tom = await e.member('Tom')
     reader = await e.member('Rob', 'editor', 'reader')
@@ -42,7 +42,7 @@ describe('comment threads', () => {
     expect((await listThreads(e.as(reader), { collection: PAGES, id: page }))[0]).toMatchObject({ resolvedAt: null })
     expect((await mentionable(e.as(tom))).map(person => person.name)).toEqual(['Eva', 'Tom'])
 
-    const actions = (await e.test.db.select().from(tables.auditLog)).map(entry => entry.action)
+    const actions = (await e.test.owner.select().from(tables.auditLog)).map(entry => entry.action)
     expect(actions).toEqual(expect.arrayContaining(['editorial.comments.create', 'editorial.comments.reply', 'editorial.comments.resolve']))
   })
 
@@ -69,8 +69,8 @@ describe('comment threads', () => {
     await deleteComment(e.as(tom), reply.id)
     const admin = await e.member('Ada', 'admin')
     await deleteComment(e.as(admin), first!.id)
-    expect(await e.test.db.select().from(editorialThreads)).toEqual([])
-    const actions = (await e.test.db.select().from(tables.auditLog)).map(entry => entry.action)
+    expect(await e.test.owner.select().from(editorialThreads)).toEqual([])
+    const actions = (await e.test.owner.select().from(tables.auditLog)).map(entry => entry.action)
     expect(actions).toEqual(expect.arrayContaining(['editorial.comments.edit', 'editorial.comments.delete']))
   })
 
@@ -85,7 +85,7 @@ describe('comment threads', () => {
 
   it('keeps who wrote a comment as a former team member once they are deleted', async () => {
     const thread = await createThread(e.as(tom), { collection: PAGES, id: page, body: 'Bye' })
-    await e.test.db.delete(tables.teamMembers).where(eq(tables.teamMembers.id, tom.id))
+    await e.test.owner.delete(tables.teamMembers).where(eq(tables.teamMembers.id, tom.id))
     const [kept] = await listThreads(e.as(eva), { collection: PAGES, id: page })
     expect(kept).toMatchObject({ id: thread.id, createdBy: null, comments: [{ body: 'Bye', author: null }] })
   })

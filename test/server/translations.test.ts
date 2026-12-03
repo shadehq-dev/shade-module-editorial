@@ -77,7 +77,7 @@ describe('out-of-date translations', () => {
     expect(await outdatedIn(PAGES, id, 'en')).toEqual(['slug'])
     // Marking it again changes nothing.
     expect(await markTranslationDone(eva, PAGES, id, { locale: 'en', path: 'title' })).toEqual({ outdated: ['slug'] })
-    const audited = await e.test.db.select().from(tables.auditLog)
+    const audited = await e.test.owner.select().from(tables.auditLog)
     expect(audited.filter(entry => entry.action === 'editorial.translations.done' && (entry.meta as { done?: string } | null)?.done === 'title')).toHaveLength(1)
 
     // Only for another language, and a translatable field of the entry.
@@ -90,7 +90,7 @@ describe('out-of-date translations', () => {
     const { id } = await translatedPage()
     await expect(markTranslationDone(e.plugin(), PAGES, id, { locale: 'en', path: 'title' })).rejects.toMatchObject({ code: 'UNAUTHORIZED' })
     setCustomRoles([{ key: 'reader', actions: ['content.read', `collections.${PAGES}.read`] }])
-    await e.test.db.insert(tables.teamRoles).values({ key: 'reader', name: 'Reader' })
+    await e.test.owner.insert(tables.teamRoles).values({ key: 'reader', name: 'Reader' })
     const reader = e.as(await e.member('Rob', 'editor', 'reader'))
     await expect(markTranslationDone(reader, PAGES, id, { locale: 'en', path: 'title' })).rejects.toMatchObject({ code: 'FORBIDDEN' })
   })
@@ -105,7 +105,7 @@ describe('out-of-date translations', () => {
     // The second item removed: what was at its place is forgotten.
     await saveEntry(eva, MENU, '1', { data: { items: [about] }, baseVersionId: changed.meta.latestVersionId })
     await e.work()
-    expect(await e.test.db.select().from(editorialOutdatedTranslations)).toEqual([])
+    expect(await e.test.owner.select().from(editorialOutdatedTranslations)).toEqual([])
   })
 
   it('tracks collections without drafts by the fingerprints of their texts', async () => {
@@ -125,12 +125,12 @@ describe('out-of-date translations', () => {
     await createThread(eva, { collection: PAGES, id, body: 'Check the English' })
     await deleteEntry(eva, PAGES, id)
     await e.work()
-    expect(await e.test.db.select().from(editorialOutdatedTranslations)).toHaveLength(1)
-    expect(await e.test.db.select().from(editorialTrashedEntries)).toHaveLength(1)
+    expect(await e.test.owner.select().from(editorialOutdatedTranslations)).toHaveLength(1)
+    expect(await e.test.owner.select().from(editorialTrashedEntries)).toHaveLength(1)
     // Retention's cut-off before the entry went to the trash: nothing goes yet.
-    expect(await forgetTrashed(e.test.db, new Date(Date.now() - 60_000))).toBe(0)
-    expect(await forgetTrashed(e.test.db, new Date(Date.now() + 60_000))).toBe(1)
-    expect(await e.test.db.select().from(editorialOutdatedTranslations)).toEqual([])
-    expect(await e.test.db.select().from(editorialThreads)).toEqual([])
+    expect(await forgetTrashed(e.test.owner, new Date(Date.now() - 60_000))).toBe(0)
+    expect(await forgetTrashed(e.test.owner, new Date(Date.now() + 60_000))).toBe(1)
+    expect(await e.test.owner.select().from(editorialOutdatedTranslations)).toEqual([])
+    expect(await e.test.owner.select().from(editorialThreads)).toEqual([])
   })
 })

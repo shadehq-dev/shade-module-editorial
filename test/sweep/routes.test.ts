@@ -29,7 +29,7 @@ describe('the plugin\'s routes, swept for access', () => {
     const thread = await createThread(eva, { collection: PAGES, id: page.id, body: 'Sweep' })
     ids = { page: page.id, release: release.id, item: item.id, schedule: schedule.id, review: review.id, thread: thread.id, comment: thread.comments[0]!.id }
     setCustomRoles([{ key: 'nothing', actions: [] }])
-    await e.test.db.insert(tables.teamRoles).values({ key: 'nothing', name: 'Nothing' })
+    await e.test.owner.insert(tables.teamRoles).values({ key: 'nothing', name: 'Nothing' })
   })
   afterEach(() => e.close())
 
