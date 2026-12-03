@@ -55,7 +55,7 @@ export default definePlugin({
   jobs: [{ name: PUBLISH_JOB, run: (ctx, data: PublishJob) => runPublishJob(ctx, data) }],
 
   // The versions its open releases, pending schedules and review requests wait to publish (SHADE's retention keeps them).
-  keptVersions,
+  keptVersions: { tables: [editorialReleaseEntries, editorialReleases, editorialReviewRequests, editorialSchedules], versions: keptVersions },
 
   // A release's preview link, read as the link's maker.
   previewSets: releaseSets,

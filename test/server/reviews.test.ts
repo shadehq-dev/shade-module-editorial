@@ -21,7 +21,7 @@ describe('review workflows', () => {
     e = await editorialInstance()
     // A writer role: may edit pages, not publish them (decision 0010).
     setCustomRoles([{ key: 'writer', actions: WRITER }])
-    await e.test.db.insert(tables.teamRoles).values({ key: 'writer', name: 'Writer' })
+    await e.test.owner.insert(tables.teamRoles).values({ key: 'writer', name: 'Writer' })
     writer = await e.member('Wendy', 'editor', 'writer')
     reviewer = await e.member('Rita')
   })
@@ -30,7 +30,7 @@ describe('review workflows', () => {
   const asWriter = () => e.as(writer)
   const asReviewer = () => e.as(reviewer)
   const page = (title: string, slug: string, ctx = asWriter()) => createEntry(ctx, PAGES, { data: { title, slug } })
-  const rows = () => e.test.db.select().from(editorialReviewRequests)
+  const rows = () => e.test.owner.select().from(editorialReviewRequests)
 
   it('a writer submits, a reviewer approves: the submitted version is published, by the reviewer', async () => {
     const entry = await page('Opening hours', 'opening-hours')
@@ -55,17 +55,17 @@ describe('review workflows', () => {
     const approved = await approveReview(asReviewer(), request.id, { comment: 'Nice' })
     expect(approved).toMatchObject({ status: 'approved', comment: 'Nice', reviewedBy: { name: 'Rita' } })
     expect((await getEntry(asReviewer(), PAGES, entry.id)).meta.publishedVersionId).toBe(v2.meta.latestVersionId)
-    const actions = (await e.test.db.select().from(tables.auditLog)).map(row => row.action)
+    const actions = (await e.test.owner.select().from(tables.auditLog)).map(row => row.action)
     expect(actions).toEqual(expect.arrayContaining(['editorial.reviews.submit', 'editorial.reviews.approve', `collections.${PAGES}.publish`]))
     await expect(approveReview(asReviewer(), request.id)).rejects.toMatchObject({ code: 'CONFLICT' })
   })
 
   it('lists what a reviewer may publish however many others wait, and counts it alike', async () => {
     setCustomRoles([{ key: 'writer', actions: WRITER }, { key: 'post-reviewer', actions: ['content.read', `collections.${POSTS}.read`, `collections.${POSTS}.publish`] }])
-    await e.test.db.insert(tables.teamRoles).values({ key: 'post-reviewer', name: 'Post reviewer' })
+    await e.test.owner.insert(tables.teamRoles).values({ key: 'post-reviewer', name: 'Post reviewer' })
     const long = new Date('2026-01-01T00:00:00Z')
-    await e.test.db.insert(editorialReviewRequests).values(Array.from({ length: 205 }, () => ({ collection: PAGES, entryId: randomUUID(), versionId: randomUUID(), createdAt: long })))
-    const [post] = await e.test.db.insert(editorialReviewRequests).values({ collection: POSTS, entryId: randomUUID(), versionId: randomUUID() }).returning()
+    await e.test.owner.insert(editorialReviewRequests).values(Array.from({ length: 205 }, () => ({ collection: PAGES, entryId: randomUUID(), versionId: randomUUID(), createdAt: long })))
+    const [post] = await e.test.owner.insert(editorialReviewRequests).values({ collection: POSTS, entryId: randomUUID(), versionId: randomUUID() }).returning()
     const postReviewer = e.as(await e.member('Piet', 'editor', 'post-reviewer'))
     expect((await getReviewQueue(postReviewer)).map(request => request.id)).toEqual([post!.id])
     expect(await countReviewQueue(postReviewer)).toBe(1)
@@ -75,15 +75,15 @@ describe('review workflows', () => {
   it('refuses to withdraw a request decided meanwhile, and audits nothing', async () => {
     const entry = await page('Hours', 'hours')
     const request = await submitForReview(asWriter(), { collection: PAGES, id: entry.id })
-    const db = Object.create(e.test.db, {
+    const db = Object.create(e.test.owner, {
       transaction: { value: async (run: never, config?: never) => {
-        await e.test.db.update(editorialReviewRequests).set({ status: 'sent-back' }).where(eq(editorialReviewRequests.id, request.id))
-        return e.test.db.transaction(run, config)
+        await e.test.owner.update(editorialReviewRequests).set({ status: 'sent-back' }).where(eq(editorialReviewRequests.id, request.id))
+        return e.test.owner.transaction(run, config)
       } }
-    }) as typeof e.test.db
+    }) as typeof e.test.owner
     const withdrawing = Object.create(asWriter(), { db: { value: db } }) as ServiceContext
     await expect(withdrawReview(withdrawing, request.id)).rejects.toMatchObject({ code: 'CONFLICT' })
-    expect(await e.test.db.select().from(tables.auditLog).where(eq(tables.auditLog.action, 'editorial.reviews.withdraw'))).toEqual([])
+    expect(await e.test.owner.select().from(tables.auditLog).where(eq(tables.auditLog.action, 'editorial.reviews.withdraw'))).toEqual([])
     await expect(approveReview(asReviewer(), 'abc')).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 
@@ -93,7 +93,7 @@ describe('review workflows', () => {
     await deleteEntry(asReviewer(), PAGES, entry.id)
     // Heard durably (the plugin's `on`): the worker withdraws them.
     await e.work()
-    const [row] = await e.test.db.select().from(editorialReviewRequests).where(eq(editorialReviewRequests.id, request.id))
+    const [row] = await e.test.owner.select().from(editorialReviewRequests).where(eq(editorialReviewRequests.id, request.id))
     expect(row!.status).toBe('withdrawn')
     expect(await countReviewQueue(asReviewer())).toBe(0)
   })
@@ -103,13 +103,13 @@ describe('review workflows', () => {
     const request = await submitForReview(asWriter(), { collection: PAGES, id: entry.id })
     // The writer withdraws while the approval's transaction is open: it waits for the request's row, then finds it decided.
     let withdrawal: Promise<string> | undefined
-    const db = Object.create(e.test.db, {
-      transaction: { value: (run: (tx: typeof e.test.db) => Promise<unknown>, config?: never) => e.test.db.transaction(async (tx) => {
+    const db = Object.create(e.test.owner, {
+      transaction: { value: (run: (tx: typeof e.test.owner) => Promise<unknown>, config?: never) => e.test.owner.transaction(async (tx) => {
         const result = await run(tx as never)
         withdrawal ??= withdrawReview(asWriter(), request.id).then(() => 'withdrawn', (error: { code?: string }) => error.code ?? 'error')
         return result
       }, config) }
-    }) as typeof e.test.db
+    }) as typeof e.test.owner
     await approveReview(Object.create(asReviewer(), { db: { value: db } }) as ServiceContext, request.id)
     expect(await withdrawal).toBe('CONFLICT')
     const [row] = await rows()

@@ -25,7 +25,7 @@ describe('versions waiting to be published', () => {
   it('names the versions an open release, a pending schedule and a pending review hold, and none once they are done', async () => {
     const page = await createEntry(eva, PAGES, { data: { title: 'Spring', slug: 'spring' } })
     const v1 = page.meta.latestVersionId!
-    const waiting = () => versionsAwaitingPublish(e.test.db, PAGES, page.id)
+    const waiting = () => versionsAwaitingPublish(e.plugin().db, PAGES, page.id)
     expect(await waiting()).toEqual([])
 
     // A release keeps V1; a later save makes V2, which a schedule keeps; V3 goes to review.
@@ -37,8 +37,8 @@ describe('versions waiting to be published', () => {
     const review = await submitForReview(eva, { collection: PAGES, id: page.id })
     expect(await waiting()).toEqual([v1, v2.meta.latestVersionId!, v3.meta.latestVersionId!].sort())
     // Only this entry's: another collection, or another entry, holds none of them.
-    expect(await versionsAwaitingPublish(e.test.db, POSTS, page.id)).toEqual([])
-    expect(await versionsAwaitingPublish(e.test.db, PAGES, '00000000-0000-4000-8000-000000000000')).toEqual([])
+    expect(await versionsAwaitingPublish(e.plugin().db, POSTS, page.id)).toEqual([])
+    expect(await versionsAwaitingPublish(e.plugin().db, PAGES, '00000000-0000-4000-8000-000000000000')).toEqual([])
 
     // A review sent back, a schedule canceled, a release published: none waits any more.
     await sendBackReview(eva, review.id, { comment: 'Not yet' })
@@ -60,6 +60,6 @@ describe('versions waiting to be published', () => {
     const release = await createRelease(eva, { name: 'Autumn' })
     await addToRelease(eva, release.id, { collection: PAGES, id: page.id, action: 'unpublish' })
     await createSchedule(eva, { target: { type: 'entry', collection: PAGES, id: page.id }, action: 'unpublish', ...later })
-    expect(await versionsAwaitingPublish(e.test.db, PAGES, page.id)).toEqual([])
+    expect(await versionsAwaitingPublish(e.plugin().db, PAGES, page.id)).toEqual([])
   })
 })

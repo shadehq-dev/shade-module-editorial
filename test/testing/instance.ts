@@ -35,7 +35,7 @@ export async function editorialInstance(): Promise<Editorial> {
   return {
     test,
     member: async (name, role = 'editor', customRole) => {
-      const [row] = await test.db.insert(tables.teamMembers).values({ email: `${name.toLowerCase()}-${Math.random().toString(36).slice(2)}@example.org`, name, role, ...(customRole ? { customRole } : {}) }).returning()
+      const [row] = await test.owner.insert(tables.teamMembers).values({ email: `${name.toLowerCase()}-${Math.random().toString(36).slice(2)}@example.org`, name, role, ...(customRole ? { customRole } : {}) }).returning()
       return { id: row!.id, role, name, ...(customRole ? { customRole } : {}) }
     },
     as: actor => sessionRouteContext(test.ctx('editor', { extra: { actor } })),
