@@ -18,7 +18,7 @@ const shown = computed(() => !props.canPublish && can(`collections.${props.colle
 const open = ref(false)
 const note = ref('')
 // The review chip's request (the same key), read again once submitted, so the chip shows it at once.
-const { refresh } = await useFetch<ReviewRequest[]>('/api/plugins/editorial/reviews/for', {
+const { refresh } = await useFetch<ReviewRequest[]>('/api/packages/editorial/reviews/for', {
   key: `editorial:reviews:${props.collection}:${props.entry.id}`,
   query: { collection: props.collection, id: props.entry.id },
   default: () => [],
@@ -26,7 +26,7 @@ const { refresh } = await useFetch<ReviewRequest[]>('/api/plugins/editorial/revi
 })
 
 const { busy, run: submit } = useApiAction(async () => {
-  await $fetch('/api/plugins/editorial/reviews', { method: 'POST', body: { collection: props.collection, id: props.entry.id, ...(note.value.trim() ? { note: note.value.trim() } : {}) } })
+  await $fetch('/api/packages/editorial/reviews', { method: 'POST', body: { collection: props.collection, id: props.entry.id, ...(note.value.trim() ? { note: note.value.trim() } : {}) } })
   toast.add({ title: t('editorial.reviews.submitted'), color: 'success' })
   open.value = false
   note.value = ''

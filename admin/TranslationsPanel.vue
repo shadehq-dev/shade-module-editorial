@@ -11,7 +11,7 @@ import type { OutdatedTranslations } from '../shared/schema'
 const props: ModulePanelProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object } }>()
 const emit = defineEmits<{ changed: [] }>()
 
-const API = '/api/plugins/editorial'
+const API = '/api/packages/editorial'
 const { t } = useI18n()
 const can = useCan()
 const toast = useToast()

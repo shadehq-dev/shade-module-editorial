@@ -11,7 +11,7 @@ import type { Thread } from '../shared/schema'
 const props: ModuleEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
 
 const { t } = useI18n()
-const { data: threads } = await useFetch<Thread[]>('/api/plugins/editorial/threads', {
+const { data: threads } = await useFetch<Thread[]>('/api/packages/editorial/threads', {
   key: `editorial:threads:${props.collection}:${props.entry.id}`,
   query: { collection: props.collection, id: props.entry.id },
   default: () => []

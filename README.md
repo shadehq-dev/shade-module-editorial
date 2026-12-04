@@ -68,7 +68,7 @@ Fixed by Dimitri on 21 October 2026 (the glossary is shade-docs `content/1.start
 publishes is the scheduled-publish job (was the schedules job); **rebuild** (was deploy: asking the frontends to build;
 "deploy" now means only shipping a new SHADE image); team members (was editors, except the `editor` role and the entry
 editor). The tables are `editorial_schedules`, `editorial_review_requests`, `editorial_releases` and
-`editorial_release_entries`; the routes are under `/api/plugins/editorial`.
+`editorial_release_entries`; the routes are under `/api/packages/editorial`.
 
 Scheduling takes its time zone from Site settings, *Time zone* (Europe/Amsterdam by default). The Reviews screen's and the
 AI changes screen's *Open in editor* leads to the collection's own editor when it names one (`admin.editorRoute`), else to
@@ -83,7 +83,7 @@ its form.
 - `server/schedules.ts` and `server/schedule-jobs.ts`, `server/reviews.ts`, `server/releases.ts`,
   `server/previews.ts`, `server/kept-versions.ts`, `server/translations.ts` with `server/texts.ts`,
   `server/comments.ts`, `server/trash.ts`, `server/mcp.ts`, and the routes in `server/routes.ts`
-  (`/api/plugins/editorial/*`).
+  (`/api/packages/editorial/*`).
 - `admin/`: the pages, widgets and entry slots; texts in `admin/locales/{en,nl}.json`.
 
 ## Tests

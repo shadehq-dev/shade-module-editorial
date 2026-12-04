@@ -11,7 +11,7 @@ import type { OutdatedTranslations } from '../shared/schema'
 const props: ModuleEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
 
 const { t } = useI18n()
-const { data } = await useFetch<OutdatedTranslations>('/api/plugins/editorial/translations', {
+const { data } = await useFetch<OutdatedTranslations>('/api/packages/editorial/translations', {
   key: `editorial:translations:${props.collection}:${props.entry.id}`,
   query: { collection: props.collection, id: props.entry.id },
   default: () => ({ languages: [] })

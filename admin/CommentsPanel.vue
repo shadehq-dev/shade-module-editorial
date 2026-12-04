@@ -10,7 +10,7 @@ import type { Comment, Person, Thread } from '../shared/schema'
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.
 const props: ModulePanelProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object } }>()
 
-const API = '/api/plugins/editorial'
+const API = '/api/packages/editorial'
 const MAX = 4000
 const { t } = useI18n()
 const can = useCan()

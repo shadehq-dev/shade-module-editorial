@@ -11,7 +11,7 @@ export const POSTS = 'editorial-probe-posts'
 /** The fixture's collections and the module, switched on (they are installed switched off). */
 export async function switchOn(request: APIRequestContext) {
   for (const name of ['editorial-probe', 'editorial']) {
-    const response = await request.put(`/api/plugins/catalog/${name}/enabled`, { data: { enabled: true } })
+    const response = await request.put(`/api/packages/catalog/${name}/enabled`, { data: { enabled: true } })
     expect(response.ok(), await response.text()).toBe(true)
   }
 }

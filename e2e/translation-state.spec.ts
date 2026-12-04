@@ -22,7 +22,7 @@ async function saveDutchTitle(request: APIRequestContext, id: string, title: str
 
 /** The page's out-of-date fields in English, as the module says them now. */
 const outdatedInEnglish = async (request: APIRequestContext, id: string) =>
-  ((await (await request.get('/api/plugins/editorial/translations', { params: { collection: PAGES, id } })).json()) as { languages: { locale: string, paths: string[] }[] })
+  ((await (await request.get('/api/packages/editorial/translations', { params: { collection: PAGES, id } })).json()) as { languages: { locale: string, paths: string[] }[] })
     .languages.find(language => language.locale === 'en')?.paths ?? []
 
 test('a changed Dutch title leaves the English one out of date until it is marked as done or translated again', async ({ page }) => {

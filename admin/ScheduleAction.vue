@@ -12,7 +12,7 @@ const props: ModuleEntrySlotProps = defineProps<{ collection: string, entry: { r
 
 const { t } = useI18n()
 const open = ref(false)
-const { data } = await useFetch<Schedule[]>('/api/plugins/editorial/schedules', {
+const { data } = await useFetch<Schedule[]>('/api/packages/editorial/schedules', {
   query: { type: 'entry', collection: props.collection, id: props.entry.id },
   default: () => [],
   immediate: props.canPublish

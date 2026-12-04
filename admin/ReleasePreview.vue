@@ -14,7 +14,7 @@ interface Frontend { id: string, name: string }
 interface Link { url: string }
 interface Share { id: string, frontend: string, createdBy: string | null, createdAt: string, expiresAt: string, revokedAt: string | null }
 
-const API = '/api/plugins/editorial'
+const API = '/api/packages/editorial'
 const { t } = useI18n()
 const toast = useToast()
 const can = useCan()

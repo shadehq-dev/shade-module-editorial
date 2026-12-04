@@ -11,7 +11,7 @@ import ScheduleForm from './ScheduleForm.vue'
  * (all or nothing; when an entry cannot go live, nothing does and the reasons are shown), its preview, a scheduled
  * time, renaming and deleting. Published releases are read-only, as a record.
  */
-const API = '/api/plugins/editorial'
+const API = '/api/packages/editorial'
 const route = useRoute()
 const { t } = useI18n()
 const toast = useToast()
