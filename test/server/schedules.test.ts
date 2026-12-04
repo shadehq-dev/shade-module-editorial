@@ -21,7 +21,7 @@ describe('scheduled publishing', () => {
 
   const page = (title: string, slug: string, actor = eva) => createEntry(e.as(actor), PAGES, { data: { title, slug } })
   const later = (minutes: number) => new Date(Date.now() + minutes * 60_000)
-  const jobs = () => e.test.owner.select().from(tables.queueOutbox).where(eq(tables.queueOutbox.queue, 'plugin:editorial:publish'))
+  const jobs = () => e.test.owner.select().from(tables.queueOutbox).where(eq(tables.queueOutbox.queue, 'package:editorial:publish'))
 
   it('publishes a page at its time, as the team member who scheduled it', async () => {
     const entry = await page('Winter sale', 'winter-sale')
