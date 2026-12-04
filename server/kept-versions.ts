@@ -1,9 +1,9 @@
 import { and, eq, inArray, isNotNull, sql } from 'drizzle-orm'
-import type { KeptVersions } from '@shadestack/plugin-sdk/server'
+import type { KeptVersions } from '@shadestack/module-sdk/server'
 import { editorialReleaseEntries, editorialReleases, editorialReviewRequests, editorialSchedules } from './editorial.sql.ts'
 
 /**
- * The versions the plugin waits to publish (the manifest's `keptVersions`, SHADE's E4 point 2), so the versions'
+ * The versions the module waits to publish (the manifest's `keptVersions`, SHADE's E4 point 2), so the versions'
  * retention leaves them however old and `versionsAwaitingPublish` names them: the version kept by an item of an open
  * release, by a pending or running schedule to publish an entry, or by a pending review request. A release's own
  * schedule publishes its items, which are counted already. Ids lowercase, each once (a union). Each is kept only while

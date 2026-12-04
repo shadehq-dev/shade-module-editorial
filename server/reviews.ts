@@ -14,9 +14,9 @@ import {
   recordAudit,
   teamMemberIdOf,
   validation,
-  type PluginInboxItems,
+  type ModuleInboxItems,
   type ServiceContext
-} from '@shadestack/plugin-sdk/server'
+} from '@shadestack/module-sdk/server'
 import { ApproveReviewInput, EntryTarget, SendBackReviewInput, SubmitReviewInput, type ReviewRequest, type ReviewStatus } from '../shared/schema.ts'
 import { addReviewMessage } from './comments.ts'
 import { actionOn, assertPerson, entryState, namesOf, personOf } from './common.ts'
@@ -122,7 +122,7 @@ export async function countReviewQueue(ctx: ServiceContext): Promise<number> {
  * The newest 20 requests waiting for this reviewer, for SHADE's Inbox (the `admin.inbox` source): the entry's title,
  * who submitted it and their note, each opening the review queue. Any signed-in team member.
  */
-export async function reviewInbox(ctx: ServiceContext): Promise<PluginInboxItems> {
+export async function reviewInbox(ctx: ServiceContext): Promise<ModuleInboxItems> {
   assertPerson(ctx)
   const collections = await publishable(ctx)
   const rows = collections.length ? await ctx.db.select().from(requests).where(pendingFor(collections)).orderBy(desc(requests.createdAt)).limit(20) : []
@@ -212,7 +212,7 @@ export async function withdrawReview(ctx: ServiceContext, id: string): Promise<R
   return (await requestsOf(ctx, [updated]))[0]!
 }
 
-/** A deleted entry has nothing left to review: its pending requests are withdrawn (the plugin's `on`, as itself). */
+/** A deleted entry has nothing left to review: its pending requests are withdrawn (the module's `on`, as itself). */
 export async function withdrawForDeleted(ctx: ServiceContext, collection: string, entryId: string): Promise<void> {
   await ctx.db.update(requests).set({ status: 'withdrawn', decidedAt: new Date() })
     .where(and(eq(requests.collection, collection), eq(requests.entryId, entryId), eq(requests.status, 'pending')))

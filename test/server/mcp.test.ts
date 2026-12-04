@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { can, createEntry, saveEntry, type ServiceContext } from '@shadestack/plugin-sdk/server'
+import { can, createEntry, saveEntry, type ServiceContext } from '@shadestack/module-sdk/server'
 import { editorialTools } from '../../server/mcp.ts'
 import { addToRelease, createRelease } from '../../server/releases.ts'
 import { createSchedule } from '../../server/schedules.ts'
-import { PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { PAGES, POSTS } from '../testing/fixtures/editorial-probe/module.ts'
 import { editorialInstance, inMinutes, type Editorial } from '../testing/instance.ts'
 
 // The AI's tools (E4): reading, submitting for review and commenting, each only where the AI may read or update itself.

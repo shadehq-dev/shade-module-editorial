@@ -1,5 +1,5 @@
 import type * as z from 'zod'
-import { assertCan, conflict, createSetPreview, isShadeError, listSetPreviewShares, parseInput, revokePreviewShare, type PreviewSets, type ServiceContext } from '@shadestack/plugin-sdk/server'
+import { assertCan, conflict, createSetPreview, isShadeError, listSetPreviewShares, parseInput, revokePreviewShare, type PreviewSets, type ServiceContext } from '@shadestack/module-sdk/server'
 import { ReleasePreviewInput } from '../shared/schema.ts'
 import { getRelease } from './releases.ts'
 

@@ -1,14 +1,14 @@
 import { expect, type APIRequestContext } from '@playwright/test'
 
 /*
- * What the editorial plugin's browser tests share: the plugin and its fixture's collections switched on, and entries
+ * What the editorial module's browser tests share: the module and its fixture's collections switched on, and entries
  * made over the API.
  */
 
 export const PAGES = 'editorial-probe-pages'
 export const POSTS = 'editorial-probe-posts'
 
-/** The fixture's collections and the plugin, switched on (they are installed switched off). */
+/** The fixture's collections and the module, switched on (they are installed switched off). */
 export async function switchOn(request: APIRequestContext) {
   for (const name of ['editorial-probe', 'editorial']) {
     const response = await request.put(`/api/plugins/catalog/${name}/enabled`, { data: { enabled: true } })

@@ -201,7 +201,7 @@
     },
     "retention": {
       "trashed": "Translation state and comments of entries in the trash",
-      "trashedHelp": "Counted from when an entry went to the trash: what the editorial plugin keeps beside it. Keep it as long as the trash keeps entries."
+      "trashedHelp": "Counted from when an entry went to the trash: what the editorial module keeps beside it. Keep it as long as the trash keeps entries."
     },
     "privacy": {
       "jobs": "Which schedule a job publishes, at its time"

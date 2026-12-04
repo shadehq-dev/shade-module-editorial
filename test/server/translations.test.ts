@@ -1,14 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createEntry, deleteEntry, getEntry, saveEntry, type ServiceContext } from '@shadestack/plugin-sdk/server'
-import { setCustomRoles, tables } from '@shadestack/plugin-sdk/testing'
+import { createEntry, deleteEntry, getEntry, saveEntry, type ServiceContext } from '@shadestack/module-sdk/server'
+import { setCustomRoles, tables } from '@shadestack/module-sdk/testing'
 import { createThread } from '../../server/comments.ts'
 import { editorialOutdatedTranslations, editorialThreads, editorialTrashedEntries } from '../../server/editorial.sql.ts'
 import { forgetTrashed } from '../../server/trash.ts'
 import { markTranslationDone, outdatedOf, translationColumn } from '../../server/translations.ts'
-import { MENU, NOTES, PAGES } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { MENU, NOTES, PAGES } from '../testing/fixtures/editorial-probe/module.ts'
 import { editorialInstance, type Editorial } from '../testing/instance.ts'
 
-// Per-field translation state (decision 0008 point 7.1), kept by the plugin from the saves it hears.
+// Per-field translation state (decision 0008 point 7.1), kept by the module from the saves it hears.
 describe('out-of-date translations', () => {
   let e: Editorial
   let eva: ServiceContext

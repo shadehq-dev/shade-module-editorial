@@ -1,10 +1,10 @@
 import { eq } from 'drizzle-orm'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createEntry } from '@shadestack/plugin-sdk/server'
-import { setCustomRoles, tables } from '@shadestack/plugin-sdk/testing'
+import { createEntry } from '@shadestack/module-sdk/server'
+import { setCustomRoles, tables } from '@shadestack/module-sdk/testing'
 import { countMentions, createThread, deleteComment, editComment, listThreads, mentionable, replyToThread, resolveThread } from '../../server/comments.ts'
 import { editorialThreads } from '../../server/editorial.sql.ts'
-import { PAGES } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { PAGES } from '../testing/fixtures/editorial-probe/module.ts'
 import { editorialInstance, type Actor, type Editorial } from '../testing/instance.ts'
 
 // Comment threads on entries (KA15): replies one level deep, resolving, own edits, mentions; no email.
@@ -52,7 +52,7 @@ describe('comment threads', () => {
     await expect(createThread(e.as(reader), { collection: PAGES, id: page, body: 'Me too' })).rejects.toMatchObject({ code: 'FORBIDDEN' })
     await expect(replyToThread(e.as(reader), thread.id, { body: 'Me too' })).rejects.toMatchObject({ code: 'FORBIDDEN' })
     await expect(resolveThread(e.as(reader), thread.id, { resolved: true })).rejects.toMatchObject({ code: 'FORBIDDEN' })
-    // Nobody signed in, and the plugin acting as itself, read nothing.
+    // Nobody signed in, and the module acting as itself, read nothing.
     await expect(listThreads(e.test.ctx(null), { collection: PAGES, id: page })).rejects.toMatchObject({ code: 'UNAUTHORIZED' })
     await expect(createThread(e.plugin(), { collection: PAGES, id: page, body: 'As the plugin' })).rejects.toMatchObject({ code: 'UNAUTHORIZED' })
   })

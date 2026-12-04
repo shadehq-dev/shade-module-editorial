@@ -1,6 +1,6 @@
 import { and, asc, count, desc, eq, inArray } from 'drizzle-orm'
 import * as z from 'zod'
-import { assertCan, can, defineMcpTool, notFound, type PluginMcpTool, type PluginMcpToolSpec } from '@shadestack/plugin-sdk/server'
+import { assertCan, can, defineMcpTool, notFound, type ModuleMcpTool, type ModuleMcpToolSpec } from '@shadestack/module-sdk/server'
 import '../shared/actions.ts'
 import { actionOn } from './common.ts'
 import { createThread, listThreads, replyToThread } from './comments.ts'
@@ -12,7 +12,7 @@ import { outdatedOf } from './translations.ts'
 /*
  * The AI's tools for editorial work (E4): reading what is scheduled, waiting for review, in a release, out of date in
  * another language or said in comments, and two writes: submitting an entry for review and adding a comment. Nothing
- * that schedules, approves, publishes, manages releases or marks translations done. Each tool is gated by the plugin's
+ * that schedules, approves, publishes, manages releases or marks translations done. Each tool is gated by the module's
  * `editorial.ai.read` or `editorial.ai.write` (granted to `ai`), and each handler checks the collection's own action as
  * the AI team member too, so the AI reaches only entries it may read (or update) itself.
  */
@@ -20,14 +20,14 @@ import { outdatedOf } from './translations.ts'
 const READ = 'editorial.ai.read'
 const WRITE = 'editorial.ai.write'
 
-const read = <I extends z.ZodObject>(spec: Omit<PluginMcpToolSpec<I>, 'action' | 'readOnly'>): PluginMcpTool => defineMcpTool({ ...spec, action: READ, readOnly: true })
-const write = <I extends z.ZodObject>(spec: Omit<PluginMcpToolSpec<I>, 'action' | 'readOnly'>): PluginMcpTool => defineMcpTool({ ...spec, action: WRITE, readOnly: false })
+const read = <I extends z.ZodObject>(spec: Omit<ModuleMcpToolSpec<I>, 'action' | 'readOnly'>): ModuleMcpTool => defineMcpTool({ ...spec, action: READ, readOnly: true })
+const write = <I extends z.ZodObject>(spec: Omit<ModuleMcpToolSpec<I>, 'action' | 'readOnly'>): ModuleMcpTool => defineMcpTool({ ...spec, action: WRITE, readOnly: false })
 
 const Collection = z.string().min(1).max(100).describe('The collection\'s slug')
 const EntryId = z.string().min(1).max(100).describe('The entry\'s id')
 const Entry = { collection: Collection, id: EntryId }
 
-export const editorialTools: PluginMcpTool[] = [
+export const editorialTools: ModuleMcpTool[] = [
   read({
     name: 'editorial_list_schedules',
     description: 'The scheduled publishes and unpublishes of one entry: pending ones first (when, and whether it was edited since), then the last ten that ran, with their outcome.',

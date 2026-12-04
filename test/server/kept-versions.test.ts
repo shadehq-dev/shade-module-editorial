@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createEntry, getEntry, saveEntry, versionsAwaitingPublish, type ServiceContext } from '@shadestack/plugin-sdk/server'
+import { createEntry, getEntry, saveEntry, versionsAwaitingPublish, type ServiceContext } from '@shadestack/module-sdk/server'
 import { addToRelease, createRelease, publishRelease } from '../../server/releases.ts'
 import { approveReview, sendBackReview, submitForReview } from '../../server/reviews.ts'
 import { cancelSchedule, createSchedule } from '../../server/schedules.ts'
-import { PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { PAGES, POSTS } from '../testing/fixtures/editorial-probe/module.ts'
 import { editorialInstance, inMinutes, type Editorial } from '../testing/instance.ts'
 
 /*
- * The versions waiting to be published (SHADE's `versionsAwaitingPublish`, through the plugin's `keptVersions`): what
+ * The versions waiting to be published (SHADE's `versionsAwaitingPublish`, through the module's `keptVersions`): what
  * an open release, a pending schedule and a pending review keep stays while one of them waits for it.
  */
 describe('versions waiting to be published', () => {

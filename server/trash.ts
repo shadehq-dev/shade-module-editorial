@@ -1,10 +1,10 @@
 import { and, eq, lt } from 'drizzle-orm'
-import type { DbOrTx } from '@shadestack/plugin-sdk/server'
+import type { DbOrTx } from '@shadestack/module-sdk/server'
 import { editorialOutdatedTranslations, editorialTextMarks, editorialThreads, editorialTrashedEntries as trashed } from './editorial.sql.ts'
 
 /*
- * What the plugin keeps beside an entry (its translation state and comment threads) stays while the entry is in
- * SHADE's trash, and goes once it would be deleted for good: SHADE sends no event for that, so the plugin notes when
+ * What the module keeps beside an entry (its translation state and comment threads) stays while the entry is in
+ * SHADE's trash, and goes once it would be deleted for good: SHADE sends no event for that, so the module notes when
  * it heard the entry go to the trash (`entries.entry.deleted`), forgets the note when the entry is saved again (a
  * restore), and its retention kind `trashed` forgets what is left, as long after as the trash keeps entries by default.
  */

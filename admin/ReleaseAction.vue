@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PluginEntrySlotProps } from '@shadestack/plugin-sdk/shared'
+import type { ModuleEntrySlotProps } from '@shadestack/module-sdk/shared'
 import type { Release, ReleaseEntryAction, ReleaseMembership, ReleaseWithItems } from '../shared/schema'
 
 /**
@@ -7,7 +7,7 @@ import type { Release, ReleaseEntryAction, ReleaseMembership, ReleaseWithItems }
  * unpublish), or, when the entry is in one, which, with a link and *Remove from release*. For those who manage releases.
  */
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.
-const props: PluginEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
+const props: ModuleEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
 const emit = defineEmits<{ changed: [] }>()
 
 const API = '/api/plugins/editorial'

@@ -1,11 +1,11 @@
 import { fileURLToPath } from 'node:url'
-import { checkPluginTexts, validatePlugin } from '@shadestack/plugin-sdk/testing'
+import { checkModuleTexts, validateModule } from '@shadestack/module-sdk/testing'
 import { describe, expect, it } from 'vitest'
-import editorial from '../plugin.ts'
+import editorial from '../module.ts'
 
 describe('editorial manifest', () => {
   it('passes the loader checks', () => {
-    expect(() => validatePlugin(editorial)).not.toThrow()
+    expect(() => validateModule(editorial)).not.toThrow()
   })
 
   it('keeps releases from the AI and from plugins, and gives the AI only its tools\' actions', () => {
@@ -27,6 +27,6 @@ describe('editorial manifest', () => {
   })
 
   it('has its texts in English and Dutch: admin texts, labels and error messages', () => {
-    expect(checkPluginTexts(editorial, fileURLToPath(new URL('..', import.meta.url)))).toEqual([])
+    expect(checkModuleTexts(editorial, fileURLToPath(new URL('..', import.meta.url)))).toEqual([])
   })
 })

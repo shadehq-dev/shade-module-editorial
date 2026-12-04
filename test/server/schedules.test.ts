@@ -1,14 +1,14 @@
 import { eq } from 'drizzle-orm'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createEntry, deleteEntry, getEntry, localParts, publishEntry, saveEntry } from '@shadestack/plugin-sdk/server'
-import { setCustomRoles, tables } from '@shadestack/plugin-sdk/testing'
+import { createEntry, deleteEntry, getEntry, localParts, publishEntry, saveEntry } from '@shadestack/module-sdk/server'
+import { setCustomRoles, tables } from '@shadestack/module-sdk/testing'
 import { editorialSchedules } from '../../server/editorial.sql.ts'
 import { RUNNING_GIVES_UP_MS, runSchedule } from '../../server/schedule-jobs.ts'
 import { cancelSchedule, createSchedule, listSchedules, listUpcoming } from '../../server/schedules.ts'
-import { MENU, NOTES, PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { MENU, NOTES, PAGES, POSTS } from '../testing/fixtures/editorial-probe/module.ts'
 import { editorialInstance, inMinutes, type Actor, type Editorial } from '../testing/instance.ts'
 
-// Scheduled publishing (decision editorial:0001 points 1–7), on keyed plugin jobs run as the team member (decision 0010 point 11).
+// Scheduled publishing (decision editorial:0001 points 1–7), on keyed module jobs run as the team member (decision 0010 point 11).
 describe('scheduled publishing', () => {
   let e: Editorial
   let eva: Actor

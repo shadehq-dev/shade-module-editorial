@@ -18,7 +18,7 @@ import {
   validation,
   zonedInstant,
   type ServiceContext
-} from '@shadestack/plugin-sdk/server'
+} from '@shadestack/module-sdk/server'
 import '../shared/actions.ts'
 import { CreateScheduleInput, ScheduleQuery, type Schedule, type ScheduleAction, type ScheduleStatus, type ScheduleTarget, type UpcomingSchedule } from '../shared/schema.ts'
 import { actionOn, assertPerson, entryState, namesOf, personOf } from './common.ts'
@@ -28,7 +28,7 @@ import { cancelScheduleJob, endScheduleRun, enqueueScheduleJob } from './schedul
 
 /*
  * Scheduled publishing (decision editorial:0001 points 1–7): publish or unpublish an entry, or publish a release, at a time in
- * the site's time zone. Each pending schedule is a keyed job of the plugin (`schedule-jobs.ts`), run as the team member
+ * the site's time zone. Each pending schedule is a keyed job of the module (`schedule-jobs.ts`), run as the team member
  * who scheduled it.
  */
 

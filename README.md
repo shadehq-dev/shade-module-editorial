@@ -1,9 +1,9 @@
 # Editorial
 
-Editorial work around SHADE's drafts and versions, as a plugin (SHADE decision editorial:0001; moved out of core in batch E4):
+Editorial work around SHADE's drafts and versions, as a module (SHADE decision editorial:0001; moved out of core in batch E4):
 scheduled publishing, review requests, releases that go live together, per-field translation state and comment
 threads on entries, with their admin screens and tools for an AI assistant. Core keeps drafts, versions, publishing,
-the comparison, prechecks and previews; this plugin builds on its extension points (`publishMany`, `keptVersions`,
+the comparison, prechecks and previews; this module builds on its extension points (`publishMany`, `keptVersions`,
 `lockLatestVersion`, the entry editor's `entryActions`, `entryChips` and `entryColumns`, version-set previews, keyed
 jobs and member runs).
 
@@ -26,11 +26,11 @@ jobs and member runs).
   version at that moment) or unpublish, go live together through `publishMany`, all or nothing; when an item cannot
   go live, nothing does and the release keeps the reasons. A release can be scheduled, previewed on a frontend with a
   preview route (a 10-minute link, or a share link of 1 to 7 days) and is a read-only record once published. Actions
-  `editorial.releases.read` and `editorial.releases.manage` (never the AI, never a plugin), granted to editors.
+  `editorial.releases.read` and `editorial.releases.manage` (never the AI, never a module), granted to editors.
 - **Kept versions**: the versions its open releases, pending schedules and pending review requests wait to publish
   (`keptVersions`), which SHADE's version retention keeps.
 - **Translation state** (decision 0008 point 7.1): on every save (`entries.entry.saved`, in the language saved) the
-  plugin compares each translatable text's fingerprint with the last one it saw. A default-language text that changed
+  module compares each translatable text's fingerprint with the last one it saw. A default-language text that changed
   puts that field out of date in every language that has its own text for it; a translation that changed is up to date
   again; *Mark as done* clears one field. Repeater items are named by their place in the list.
 - **Comment threads** (KA15): on an entry or one of its fields, replies one level deep, resolve and reopen, edit and
@@ -76,7 +76,7 @@ its form.
 
 ## Code
 
-- `plugin.ts`: the manifest (capabilities `http`, `queue`, `subscribe`, `adminPlaces`).
+- `module.ts`: the manifest (capabilities `http`, `queue`, `subscribe`, `adminPlaces`).
 - `server/editorial.sql.ts`: the tables (`editorial_schedules`, `editorial_review_requests`, `editorial_releases`,
   `editorial_release_entries`, `editorial_outdated_translations`, `editorial_text_marks`, `editorial_threads`,
   `editorial_comments`, `editorial_trashed_entries`); `pnpm db:generate` writes `migrations/`.
@@ -88,7 +88,7 @@ its form.
 
 ## Tests
 
-- `pnpm test`: Postgres integration tests on SHADE's test instance with the plugin and its fixture's collections
+- `pnpm test`: Postgres integration tests on SHADE's test instance with the module and its fixture's collections
   (`test/testing/fixtures/editorial-probe`): schedules, reviews, releases, kept versions, translation state,
   comments, the MCP tools, the manifest and texts, and a sweep of every route for access (`test/sweep/routes.test.ts`).
 - `pnpm test:e2e`: the admin's screens in a browser (`e2e/`): releases, reviews, scheduled publishing, translation

@@ -1,4 +1,4 @@
-import { type PluginRequest, type PluginRoute } from '@shadestack/plugin-sdk/server'
+import { type ModuleRequest, type ModuleRoute } from '@shadestack/module-sdk/server'
 import {
   AddToReleaseInput,
   ApproveReviewInput,
@@ -32,14 +32,14 @@ import { markTranslationDone, outdatedOf, translationColumn } from './translatio
  */
 
 /** A query parameter as one string (the first, when it is given more than once). */
-const q = (request: PluginRequest, name: string): string | undefined => {
+const q = (request: ModuleRequest, name: string): string | undefined => {
   const value = request.query[name]
   return Array.isArray(value) ? value[0] : value
 }
-const param = (request: PluginRequest, name: string) => request.params[name] ?? ''
-const entryQuery = (request: PluginRequest) => ({ collection: q(request, 'collection') ?? '', id: q(request, 'id') ?? '' })
+const param = (request: ModuleRequest, name: string) => request.params[name] ?? ''
+const entryQuery = (request: ModuleRequest) => ({ collection: q(request, 'collection') ?? '', id: q(request, 'id') ?? '' })
 
-export const routes: PluginRoute[] = [
+export const routes: ModuleRoute[] = [
   // ── Scheduled publishing ──
   { method: 'GET', path: '/schedules/upcoming', doc: { summary: 'The next pending schedules of what you may read, for the dashboard' }, handler: ctx => listUpcoming(ctx) },
   { method: 'GET', path: '/schedules', doc: { summary: 'The schedules of one entry or release: pending first, then the last ten that ran', query: ScheduleQuery }, handler: (ctx, request) => listSchedules(ctx, { type: q(request, 'type') as 'entry', collection: q(request, 'collection'), id: q(request, 'id') ?? '' }) },

@@ -11,10 +11,10 @@ import {
   recordAudit,
   validation,
   type Entry,
-  type PluginEntryColumnValues,
+  type ModuleEntryColumnValues,
   type ServiceContext
-} from '@shadestack/plugin-sdk/server'
-import { getCollection } from '@shadestack/plugin-sdk/shared'
+} from '@shadestack/module-sdk/server'
+import { getCollection } from '@shadestack/module-sdk/shared'
 import { ColumnQuery, EntryTarget, TranslationDoneInput, type OutdatedTranslations } from '../shared/schema.ts'
 import { actionOn, assertPerson } from './common.ts'
 import { editorialOutdatedTranslations as outdated, editorialTextMarks as marks } from './editorial.sql.ts'
@@ -24,7 +24,7 @@ import { fingerprint, hasTranslatable, isEmpty, textsOf } from './texts.ts'
  * Per-field translation state (decision 0008 point 7.1; core's until batch E4). A translated field goes out of date
  * when its default-language text changes after the translation was last saved or marked as done; saving that field's
  * translation changed, or marking it as done, brings it up to date again. Collections without drafts keep no versions,
- * so the plugin keeps a fingerprint of each text as it last saw it saved (`editorial_text_marks`, per language) and
+ * so the module keeps a fingerprint of each text as it last saw it saved (`editorial_text_marks`, per language) and
  * compares every save with it. Only the out-of-date fields are stored (`editorial_outdated_translations`).
  */
 
@@ -37,7 +37,7 @@ const ofEntry = <T extends typeof marks | typeof outdated>(table: T, collection:
   and(eq(table.collection, collection), eq(table.entryId, id))
 
 /**
- * Hears a save (`entries.entry.saved`, as the plugin, with the event's full view: the saved version in the language it
+ * Hears a save (`entries.entry.saved`, as the module, with the event's full view: the saved version in the language it
  * was saved in). In the default language: each text whose fingerprint changed goes out of date in every language that
  * has its own text for it; texts no longer in the entry are forgotten. In another language: each text whose fingerprint
  * changed (or that is new) is up to date again. Then the fingerprints of that language are the saved ones.
@@ -128,7 +128,7 @@ export async function markTranslationDone(ctx: ServiceContext, collection: strin
  * The entry list's column (SHADE's `entryColumns`): for a page of ids, each entry's languages with out-of-date text
  * (`EN, DE`); with `filter=outdated`, the ids of the entries with any (at most 1000). Permission: reading the collection.
  */
-export async function translationColumn(ctx: ServiceContext, query: z.input<typeof ColumnQuery>): Promise<PluginEntryColumnValues | { ids: string[] }> {
+export async function translationColumn(ctx: ServiceContext, query: z.input<typeof ColumnQuery>): Promise<ModuleEntryColumnValues | { ids: string[] }> {
   const { collection, ids, filter } = parseInput(ColumnQuery, query)
   assertCan(ctx.actor, actionOn(collection, 'read'))
   const languages = await otherLanguages(ctx)
@@ -141,7 +141,7 @@ export async function translationColumn(ctx: ServiceContext, query: z.input<type
   const wanted = (ids ?? '').split(',').map(part => part.trim().toLowerCase()).filter(Boolean).slice(0, 200)
   if (!wanted.length) return { values: {} }
   const rows = await ctx.db.selectDistinct({ entryId: outdated.entryId, locale: outdated.locale }).from(outdated).where(and(inLanguages, inArray(outdated.entryId, wanted)))
-  const values: PluginEntryColumnValues['values'] = {}
+  const values: ModuleEntryColumnValues['values'] = {}
   for (const id of wanted) {
     const codes = languages.filter(code => rows.some(row => row.entryId === id && row.locale === code))
     if (codes.length) values[id] = { text: codes.map(code => code.toUpperCase()).join(', '), color: 'warning' }

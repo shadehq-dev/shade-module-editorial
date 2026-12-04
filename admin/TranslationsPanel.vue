@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PluginPanelProps } from '@shadestack/plugin-sdk/shared'
+import type { ModulePanelProps } from '@shadestack/module-sdk/shared'
 import type { OutdatedTranslations } from '../shared/schema'
 
 /**
@@ -8,7 +8,7 @@ import type { OutdatedTranslations } from '../shared/schema'
  * may update the entry), or that every translation is up to date. It shares its request with the status row's chip.
  */
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.
-const props: PluginPanelProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object } }>()
+const props: ModulePanelProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object } }>()
 const emit = defineEmits<{ changed: [] }>()
 
 const API = '/api/plugins/editorial'

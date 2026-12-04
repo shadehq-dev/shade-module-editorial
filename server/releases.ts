@@ -16,7 +16,7 @@ import {
   validation,
   type DbOrTx,
   type ServiceContext
-} from '@shadestack/plugin-sdk/server'
+} from '@shadestack/module-sdk/server'
 import '../shared/actions.ts'
 import {
   AddToReleaseInput,
