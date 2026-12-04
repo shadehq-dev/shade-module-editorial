@@ -36,11 +36,11 @@ test('a writer submits for review, a reviewer sends back and then approves', asy
 
   // What waits for the reviewer is in the Inbox, under Reviews, with who asked and why; it opens the reviews.
   await page.goto('/inbox?source=editorial%3Areviews')
-  await expect(page.getByTestId('inbox-see-all')).toHaveAttribute('href', '/plugins/editorial/reviews')
+  await expect(page.getByTestId('inbox-see-all')).toHaveAttribute('href', '/modules/editorial/reviews')
   const waiting = page.getByTestId('inbox-list').getByRole('link', { name: new RegExp(title) })
   await expect(waiting).toContainText('Wendy Writer: Ready for the weekend', { timeout: 15_000 })
   await waiting.click()
-  await expect(page).toHaveURL(/\/plugins\/editorial\/reviews$/)
+  await expect(page).toHaveURL(/\/modules\/editorial\/reviews$/)
 
   // The reviewer sends it back.
   const card = page.getByTestId(`review-${id}`)

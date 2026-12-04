@@ -42,7 +42,7 @@ test('pages and an entry added to a release go live together', async ({ page }) 
   await addToRelease(page, name, false)
 
   // The release, from the sidebar.
-  await page.goto('/plugins/editorial/releases')
+  await page.goto('/modules/editorial/releases')
   await page.getByRole('link', { name, exact: true }).click()
   const items = page.getByTestId('release-items')
   await expect(items.getByRole('listitem')).toHaveCount(3)
@@ -57,7 +57,7 @@ test('pages and an entry added to a release go live together', async ({ page }) 
 })
 
 test('shows an unknown release as not found, not as an empty page', async ({ page }) => {
-  await page.goto('/plugins/editorial/releases/00000000-0000-0000-0000-000000000000')
+  await page.goto('/modules/editorial/releases/00000000-0000-0000-0000-000000000000')
   await expect(page.getByText('404')).toBeVisible()
   await expect(page.getByText('Release not found')).toBeVisible()
 })

@@ -46,7 +46,7 @@ describe('review workflows', () => {
     await expect(getReviewQueue(e.plugin())).rejects.toMatchObject({ code: 'UNAUTHORIZED' })
     expect(await countReviewQueue(asReviewer())).toBe(1)
     // SHADE's Inbox lists it for the reviewer only.
-    expect((await reviewInbox(asReviewer())).items).toEqual([{ id: request.id, title: 'Opening hours daily', detail: 'Wendy: Ready', at: request.createdAt, to: '/plugins/editorial/reviews' }])
+    expect((await reviewInbox(asReviewer())).items).toEqual([{ id: request.id, title: 'Opening hours daily', detail: 'Wendy: Ready', at: request.createdAt, to: '/modules/editorial/reviews' }])
     expect((await reviewInbox(asWriter())).items).toEqual([])
 
     // Edited after submitting: approving still publishes the reviewed version.
