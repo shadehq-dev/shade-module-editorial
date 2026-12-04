@@ -19,7 +19,7 @@ const { data: membership } = await useFetch<ReleaseMembership | null>('/api/pack
 <template>
   <UButton
     v-if="membership"
-    :to="`/plugins/editorial/releases/${membership.release.id}`"
+    :to="`/modules/editorial/releases/${membership.release.id}`"
     icon="i-lucide-package"
     color="info"
     variant="soft"

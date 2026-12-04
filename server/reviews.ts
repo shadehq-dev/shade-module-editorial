@@ -129,7 +129,7 @@ export async function reviewInbox(ctx: ServiceContext): Promise<ModuleInboxItems
   return {
     items: (await requestsOf(ctx, rows)).map((request) => {
       const detail = [request.submittedBy?.name, request.note].filter(Boolean).join(': ')
-      return { id: request.id, title: request.title || request.collection, ...(detail ? { detail } : {}), at: request.createdAt, to: '/plugins/editorial/reviews' }
+      return { id: request.id, title: request.title || request.collection, ...(detail ? { detail } : {}), at: request.createdAt, to: '/modules/editorial/reviews' }
     })
   }
 }

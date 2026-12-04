@@ -96,7 +96,7 @@ async function removeFromRelease() {
           color="neutral"
           variant="outline"
           icon="i-lucide-external-link"
-          :to="`/plugins/editorial/releases/${membership.release.id}`"
+          :to="`/modules/editorial/releases/${membership.release.id}`"
           :label="t('editorial.releases.openRelease')"
         />
       </div>

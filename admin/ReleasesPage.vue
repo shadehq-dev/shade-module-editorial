@@ -5,7 +5,7 @@ import '../shared/actions'
 import type { Release } from '../shared/schema'
 
 /**
- * Releases (decision editorial:0001), at /plugins/editorial/releases: open ones, with how many entries they hold and when they go
+ * Releases (decision editorial:0001), at /modules/editorial/releases: open ones, with how many entries they hold and when they go
  * live, and the ones published before. *New release* starts one; entries are added from their editor.
  */
 const API = '/api/packages/editorial'
@@ -23,7 +23,7 @@ const description = ref('')
 const { busy, run: create } = useApiAction(async () => {
   const release = await $fetch<Release>(`${API}/releases`, { method: 'POST', body: { name: name.value, description: description.value } })
   creating.value = false
-  await navigateTo(`/plugins/editorial/releases/${release.id}`)
+  await navigateTo(`/modules/editorial/releases/${release.id}`)
 }, { failed: 'editorial.releases.createFailed' })
 </script>
 
@@ -53,7 +53,7 @@ const { busy, run: create } = useApiAction(async () => {
         <UCard v-for="release in open" :key="release.id" :data-testid="`release-${release.id}`">
           <div class="flex flex-col gap-1 text-sm">
             <div class="flex flex-wrap items-center gap-2">
-              <NuxtLink :to="`/plugins/editorial/releases/${release.id}`" class="font-medium text-highlighted hover:underline">
+              <NuxtLink :to="`/modules/editorial/releases/${release.id}`" class="font-medium text-highlighted hover:underline">
                 {{ release.name }}
               </NuxtLink>
               <UBadge color="neutral" variant="subtle" size="sm" :label="t('editorial.releases.items', { count: release.itemCount }, release.itemCount)" />
@@ -80,7 +80,7 @@ const { busy, run: create } = useApiAction(async () => {
         </h2>
         <ul class="flex flex-col divide-y divide-default rounded-xl text-sm ring ring-default">
           <li v-for="release in published" :key="release.id" class="flex flex-wrap items-center gap-2 px-3 py-2">
-            <NuxtLink :to="`/plugins/editorial/releases/${release.id}`" class="font-medium text-highlighted hover:underline">
+            <NuxtLink :to="`/modules/editorial/releases/${release.id}`" class="font-medium text-highlighted hover:underline">
               {{ release.name }}
             </NuxtLink>
             <span class="text-muted">

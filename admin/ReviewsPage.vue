@@ -4,7 +4,7 @@ import { formatDate, timeAgo } from '#imports'
 import type { ReviewRequest } from '../shared/schema'
 
 /**
- * What waits for review (decision editorial:0001), at /plugins/editorial/reviews, for those who may publish it: review requests
+ * What waits for review (decision editorial:0001), at /modules/editorial/reviews, for those who may publish it: review requests
  * from writers, each with the comparison against what is live. A request is approved (its version is published, by
  * the reviewer) or sent back with a comment, which the writer sees on the entry. The AI's changes are reviewed on
  * SHADE's own AI changes screen, linked here.

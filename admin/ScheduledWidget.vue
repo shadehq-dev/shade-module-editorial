@@ -11,12 +11,12 @@ const API = '/api/packages/editorial'
 const { t } = useI18n()
 const { data: reviews } = await useFetch<{ count: number }>(`${API}/reviews/count`, { key: 'editorial:dashboard:review-count', default: () => ({ count: 0 }) })
 const { data: upcoming, error } = await useFetch<UpcomingSchedule[]>(`${API}/schedules/upcoming`, { key: 'editorial:dashboard:upcoming', default: () => [] })
-const linkOf = (item: UpcomingSchedule) => item.target.type === 'release' ? `/plugins/editorial/releases/${item.target.id}` : `/collections/${item.target.collection}/${item.target.id}`
+const linkOf = (item: UpcomingSchedule) => item.target.type === 'release' ? `/modules/editorial/releases/${item.target.id}` : `/collections/${item.target.collection}/${item.target.id}`
 </script>
 
 <template>
   <div class="flex flex-1 flex-col gap-3 text-sm" data-testid="editorial-scheduled-widget">
-    <NuxtLink to="/plugins/editorial/reviews" class="flex items-center gap-2 rounded-lg p-2 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary">
+    <NuxtLink to="/modules/editorial/reviews" class="flex items-center gap-2 rounded-lg p-2 hover:bg-elevated focus-visible:outline-2 focus-visible:outline-primary">
       <UIcon name="i-lucide-list-checks" class="size-4 text-muted" aria-hidden="true" />
       <span class="flex-1">{{ t('editorial.widgets.waitingReviews', { count: reviews.count }, reviews.count) }}</span>
     </NuxtLink>

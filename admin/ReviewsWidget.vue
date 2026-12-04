@@ -28,7 +28,7 @@ const waiting = computed(() => data.value.slice(0, 5))
       </li>
     </ul>
     <div class="mt-auto">
-      <UButton to="/plugins/editorial/reviews" color="primary" variant="link" class="px-0" size="sm" :label="t('editorial.widgets.reviewsOpen')" trailing-icon="i-lucide-arrow-right" />
+      <UButton to="/modules/editorial/reviews" color="primary" variant="link" class="px-0" size="sm" :label="t('editorial.widgets.reviewsOpen')" trailing-icon="i-lucide-arrow-right" />
     </div>
   </div>
 </template>

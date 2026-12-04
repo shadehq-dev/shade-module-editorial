@@ -7,7 +7,7 @@ import ReleasePreview from './ReleasePreview.vue'
 import ScheduleForm from './ScheduleForm.vue'
 
 /**
- * One release (decision editorial:0001), at /plugins/editorial/releases/:id: what it publishes and unpublishes, *Publish now*
+ * One release (decision editorial:0001), at /modules/editorial/releases/:id: what it publishes and unpublishes, *Publish now*
  * (all or nothing; when an entry cannot go live, nothing does and the reasons are shown), its preview, a scheduled
  * time, renaming and deleting. Published releases are read-only, as a record.
  */
@@ -81,7 +81,7 @@ const { run: destroyRelease } = useConfirmedAction<{ name: string }>({
   confirm: item => ({ title: t('editorial.releases.deleteTitle', { name: item.name }), description: t('editorial.releases.deleteDescription'), confirmLabel: t('editorial.actions.delete'), danger: true }),
   request: async () => {
     await $fetch(`${API}/releases/${id.value}`, { method: 'DELETE' })
-    await navigateTo('/plugins/editorial/releases')
+    await navigateTo('/modules/editorial/releases')
   },
   failed: () => t('editorial.releases.deleteFailed')
 })
