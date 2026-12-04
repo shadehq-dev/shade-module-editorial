@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PluginEntrySlotProps } from '@shadestack/plugin-sdk/shared'
+import type { ModuleEntrySlotProps } from '@shadestack/module-sdk/shared'
 import type { ReviewRequest } from '../shared/schema'
 
 /**
@@ -7,7 +7,7 @@ import type { ReviewRequest } from '../shared/schema'
  * sent back. It opens what the reviewer said (or the note), and *Withdraw* while it waits. Nothing when there is none.
  */
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.
-const props: PluginEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
+const props: ModuleEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
 const emit = defineEmits<{ changed: [] }>()
 
 const { t } = useI18n()

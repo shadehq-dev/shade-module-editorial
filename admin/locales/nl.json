@@ -201,7 +201,7 @@
     },
     "retention": {
       "trashed": "Vertaalstatus en opmerkingen van items in de prullenbak",
-      "trashedHelp": "Geteld vanaf het moment dat een item in de prullenbak ging: wat de redactieplugin ernaast bewaart. Houd het even lang als de prullenbak items bewaart."
+      "trashedHelp": "Geteld vanaf het moment dat een item in de prullenbak ging: wat de redactiemodule ernaast bewaart. Houd het even lang als de prullenbak items bewaart."
     },
     "privacy": {
       "jobs": "Welke planning een taak publiceert, op het geplande moment"

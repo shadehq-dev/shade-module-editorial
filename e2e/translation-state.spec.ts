@@ -6,7 +6,7 @@ import { PAGES, switchOn } from './editorial.ts'
  * Per-field translation state (decision 0008 point 7.1): a page's Dutch title changes after its English title was
  * saved. The list's Translations column shows EN on the page and its filter finds it; the editor's chip says it in
  * short, and its Translations panel lists the field with the new Dutch text and Mark as done. Saving the English title changed clears it too. The
- * plugin hears saves on the worker, so what it says follows a moment after each save.
+ * module hears saves on the worker, so what it says follows a moment after each save.
  */
 
 interface Entry { id: string, data: Record<string, unknown>, meta: { latestVersionId: string | null } }
@@ -20,7 +20,7 @@ async function saveDutchTitle(request: APIRequestContext, id: string, title: str
   expect(saved.ok()).toBe(true)
 }
 
-/** The page's out-of-date fields in English, as the plugin says them now. */
+/** The page's out-of-date fields in English, as the module says them now. */
 const outdatedInEnglish = async (request: APIRequestContext, id: string) =>
   ((await (await request.get('/api/plugins/editorial/translations', { params: { collection: PAGES, id } })).json()) as { languages: { locale: string, paths: string[] }[] })
     .languages.find(language => language.locale === 'en')?.paths ?? []

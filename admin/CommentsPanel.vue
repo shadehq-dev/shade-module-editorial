@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PluginPanelProps } from '@shadestack/plugin-sdk/shared'
+import type { ModulePanelProps } from '@shadestack/module-sdk/shared'
 import type { Comment, Person, Thread } from '../shared/schema'
 
 /**
@@ -8,7 +8,7 @@ import type { Comment, Person, Thread } from '../shared/schema'
  * or delete their own comments; an admin may delete any. Reading needs the collection's read action.
  */
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.
-const props: PluginPanelProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object } }>()
+const props: ModulePanelProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object } }>()
 
 const API = '/api/plugins/editorial'
 const MAX = 4000

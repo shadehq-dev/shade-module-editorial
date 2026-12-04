@@ -1,19 +1,19 @@
 import { eq } from 'drizzle-orm'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createEntry, deleteEntry, getEntry, publishEntry, saveEntry, type ServiceContext } from '@shadestack/plugin-sdk/server'
-import { setCustomRoles, tables } from '@shadestack/plugin-sdk/testing'
+import { createEntry, deleteEntry, getEntry, publishEntry, saveEntry, type ServiceContext } from '@shadestack/module-sdk/server'
+import { setCustomRoles, tables } from '@shadestack/module-sdk/testing'
 import { editorialReleaseEntries, editorialReleases, editorialSchedules } from '../../server/editorial.sql.ts'
 import { releaseSets } from '../../server/previews.ts'
 import { addToRelease, createRelease, deleteRelease, getRelease, listReleases, publishRelease, releaseOfItem, removeFromRelease, updateRelease } from '../../server/releases.ts'
 import { createSchedule, listSchedules } from '../../server/schedules.ts'
-import { MENU, PAGES, POSTS } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { MENU, PAGES, POSTS } from '../testing/fixtures/editorial-probe/module.ts'
 import { editorialInstance, inMinutes, type Editorial } from '../testing/instance.ts'
 
 // Releases (decision editorial:0001 points 14–19), on SHADE's publishMany.
 describe('releases', () => {
   let e: Editorial
   let eva: ServiceContext
-  /** The events the changes wrote (decision 0014): what the plugins hear in `on`. */
+  /** The events the changes wrote (decision 0014): what the modules hear in `on`. */
   const eventNames = async () => (await e.test.owner.select({ name: tables.events.name }).from(tables.events)).map(row => row.name)
 
   beforeEach(async () => {

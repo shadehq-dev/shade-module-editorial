@@ -1,15 +1,15 @@
 import { sql } from 'drizzle-orm'
 import { check, index, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core'
-import { createdAt, id, teamMemberReference } from '@shadestack/plugin-sdk/server'
+import { createdAt, id, teamMemberReference } from '@shadestack/module-sdk/server'
 
 /*
- * The editorial plugin's tables (SHADE decision editorial:0001, moved out of core in batch E4). Entries are named by their
- * collection's slug and their id as text, without a foreign key: a collection's tables are core's or another plugin's.
+ * The editorial module's tables (SHADE decision editorial:0001, moved out of core in batch E4). Entries are named by their
+ * collection's slug and their id as text, without a foreign key: a collection's tables are core's or another module's.
  */
 
 /**
  * Scheduled publishing (decision editorial:0001 points 1–7): an entry published or unpublished, or a release published, at
- * `run_at` by the plugin's keyed job `publish`, as the team member who scheduled it (SHADE's member run, decision 0010
+ * `run_at` by the module's keyed job `publish`, as the team member who scheduled it (SHADE's member run, decision 0010
  * point 11). At most one pending publish and one pending unpublish per item.
  */
 export const editorialSchedules = pgTable('editorial_schedules', {
@@ -118,7 +118,7 @@ export const editorialOutdatedTranslations = pgTable('editorial_outdated_transla
 }, t => [primaryKey({ columns: [t.collection, t.entryId, t.locale, t.path] })])
 
 /**
- * A fingerprint of each translatable text as the plugin last saw it saved, per language (`''` the default language):
+ * A fingerprint of each translatable text as the module last saw it saved, per language (`''` the default language):
  * what tells a save that changed a field from one that didn't, since collections without drafts keep no versions.
  */
 export const editorialTextMarks = pgTable('editorial_text_marks', {

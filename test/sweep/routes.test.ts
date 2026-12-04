@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createEntry, isShadeError, type PluginRequest, type ServiceContext } from '@shadestack/plugin-sdk/server'
-import { setCustomRoles, tables } from '@shadestack/plugin-sdk/testing'
+import { createEntry, isShadeError, type ModuleRequest, type ServiceContext } from '@shadestack/module-sdk/server'
+import { setCustomRoles, tables } from '@shadestack/module-sdk/testing'
 import { createThread } from '../../server/comments.ts'
 import { addToRelease, createRelease } from '../../server/releases.ts'
 import { submitForReview } from '../../server/reviews.ts'
 import { routes } from '../../server/routes.ts'
 import { createSchedule } from '../../server/schedules.ts'
-import { PAGES } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { PAGES } from '../testing/fixtures/editorial-probe/module.ts'
 import { editorialInstance, inMinutes, type Editorial } from '../testing/instance.ts'
 
 /*
- * Every route of the plugin refuses whoever may not use it: nobody signed in, and a team member whose role grants
+ * Every route of the module refuses whoever may not use it: nobody signed in, and a team member whose role grants
  * nothing. The few that answer any signed-in team member (their own queue, badge, dashboard and mention list) answer
  * them with nothing. A new route must be added here, or this test fails.
  */
@@ -35,7 +35,7 @@ describe('the plugin\'s routes, swept for access', () => {
 
   const entry = () => ({ collection: PAGES, id: ids.page! })
   /** A request each route would take from someone allowed. */
-  const requests: Record<string, () => Partial<PluginRequest>> = {
+  const requests: Record<string, () => Partial<ModuleRequest>> = {
     'GET /schedules/upcoming': () => ({}),
     'GET /schedules': () => ({ query: { type: 'entry', ...entry() } }),
     'POST /schedules': () => ({ body: { target: { type: 'entry', ...entry() }, action: 'unpublish', ...inMinutes(90) } }),
@@ -84,7 +84,7 @@ describe('the plugin\'s routes, swept for access', () => {
 
   const call = async (ctx: ServiceContext, key: string): Promise<{ code: string } | { answer: unknown }> => {
     const route = routes.find(candidate => `${candidate.method} ${candidate.path}` === key)!
-    const request = { params: {}, query: {}, body: undefined, headers: {}, ip: null, ...requests[key]!() } as PluginRequest
+    const request = { params: {}, query: {}, body: undefined, headers: {}, ip: null, ...requests[key]!() } as ModuleRequest
     try {
       return { answer: await route.handler(ctx, request) }
     } catch (error) {

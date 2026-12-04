@@ -1,4 +1,4 @@
-import { definePlugin } from '@shadestack/plugin-sdk/server'
+import { defineModule } from '@shadestack/module-sdk/server'
 import { EDITORIAL_ACTIONS } from './shared/actions.ts'
 import {
   editorialComments,
@@ -25,11 +25,11 @@ export * from './shared/schema.ts'
 /**
  * Editorial work around SHADE's drafts and versions (SHADE decision editorial:0001, moved out of core in batch E4): scheduled
  * publishing, review requests, releases that go live together, per-field translation state and comment threads on
- * entries, with their admin screens and MCP tools. Core keeps drafts, versions, publishing and previews; this plugin
+ * entries, with their admin screens and MCP tools. Core keeps drafts, versions, publishing and previews; this module
  * builds on its extension points (`publishMany`, kept versions, the entry editor's slots, version-set previews, keyed
  * jobs and member runs).
  */
-export default definePlugin({
+export default defineModule({
   name: 'editorial',
   version: '0.1.0',
   shade: '^0.1.0',
@@ -66,7 +66,7 @@ export default definePlugin({
       if (event.data.change === 'restore') await noteRestored(ctx.db, event.data.collection, event.subject.id)
       await trackSave(ctx, event.data.collection, event.data.entry, event.data.locale)
     },
-    // A deleted entry has nothing left to review; what the plugin keeps beside it waits for the trash's retention.
+    // A deleted entry has nothing left to review; what the module keeps beside it waits for the trash's retention.
     'entries.entry.deleted': async (ctx, event) => {
       await withdrawForDeleted(ctx, event.data.collection, event.subject.id)
       await noteTrashed(ctx.db, event.data.collection, event.subject.id)

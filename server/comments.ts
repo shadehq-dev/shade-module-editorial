@@ -15,7 +15,7 @@ import {
   validation,
   type DbOrTx,
   type ServiceContext
-} from '@shadestack/plugin-sdk/server'
+} from '@shadestack/module-sdk/server'
 import { CommentInput, CreateThreadInput, EntryTarget, ResolveInput, type Comment, type Person, type Thread } from '../shared/schema.ts'
 import { actionOn, assertPerson, namesOf, personOf } from './common.ts'
 import { editorialComments as comments, editorialReleases, editorialReviewRequests, editorialSchedules, editorialThreads as threads } from './editorial.sql.ts'
@@ -23,7 +23,7 @@ import { editorialComments as comments, editorialReleases, editorialReviewReques
 /*
  * Comment threads on an entry (KA15): on the whole entry or one field, with replies one level deep, resolved and
  * reopened, each comment editable and deletable by its author (any by an admin). Reading needs the collection's read
- * action, writing its update action. `@` mentions name team members; the plugin's sidebar badge counts the open
+ * action, writing its update action. `@` mentions name team members; the module's sidebar badge counts the open
  * threads that mention you. No email. Audit `editorial.comments.*`.
  */
 
@@ -204,7 +204,7 @@ export async function countMentions(ctx: ServiceContext): Promise<number> {
 
 /**
  * The team members a comment can mention, by name: everyone who wrote a comment, scheduled, submitted or reviewed
- * something, or made a release here, and the caller. (SHADE gives plugins no list of the whole team: an admin's screen
+ * something, or made a release here, and the caller. (SHADE gives modules no list of the whole team: an admin's screen
  * reads its own Team list instead.) Any signed-in team member.
  */
 export async function mentionable(ctx: ServiceContext): Promise<Person[]> {

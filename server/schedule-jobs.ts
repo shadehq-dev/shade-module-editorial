@@ -1,12 +1,12 @@
 import { and, eq, lt, or } from 'drizzle-orm'
-import { actAsTeamMember, cancelPluginJob, endMemberRun, enqueueJob, isShadeError, publishEntry, QueueHandBack, unpublishEntry, type ServiceContext } from '@shadestack/plugin-sdk/server'
+import { actAsTeamMember, cancelModuleJob, endMemberRun, enqueueJob, isShadeError, publishEntry, QueueHandBack, unpublishEntry, type ServiceContext } from '@shadestack/module-sdk/server'
 import type { ScheduleStatus } from '../shared/schema.ts'
 import { reasonOf } from './common.ts'
 import { editorialSchedules as schedules } from './editorial.sql.ts'
 import { publishRelease } from './releases.ts'
 
 /*
- * The job behind every pending schedule (decision editorial:0001 points 1–7, on keyed plugin jobs): one waiting
+ * The job behind every pending schedule (decision editorial:0001 points 1–7, on keyed module jobs): one waiting
  * job `publish` per entry and action (`entry:<collection>:<id>:<action>`) or per release (`release:<id>`), due at the
  * schedule's time. Scheduling again replaces it (the same key), canceling takes it back. It claims its schedule, runs as
  * the team member who scheduled it with their rights at that moment (SHADE's member run, decision 0010 point 11), and
@@ -32,7 +32,7 @@ export async function enqueueScheduleJob(ctx: ServiceContext, row: Row): Promise
 
 /** Takes back the schedule's waiting job, in the transaction `ctx` is on. */
 export async function cancelScheduleJob(ctx: ServiceContext, row: Row): Promise<void> {
-  await cancelPluginJob(ctx, PUBLISH_JOB, jobKeyOf(row))
+  await cancelModuleJob(ctx, PUBLISH_JOB, jobKeyOf(row))
 }
 
 /** Ends the member run a schedule publishes under, once it ran or was canceled. */

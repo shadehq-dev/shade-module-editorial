@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PluginEntrySlotProps } from '@shadestack/plugin-sdk/shared'
+import type { ModuleEntrySlotProps } from '@shadestack/module-sdk/shared'
 import type { Schedule } from '../shared/schema'
 import ScheduleForm from './ScheduleForm.vue'
 
@@ -8,7 +8,7 @@ import ScheduleForm from './ScheduleForm.vue'
  * entry, showing how many are pending, that opens the schedules and the form in a dialog.
  */
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.
-const props: PluginEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
+const props: ModuleEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
 
 const { t } = useI18n()
 const open = ref(false)

@@ -1,10 +1,10 @@
-import { entryTitle, forbidden, getEntry, isShadeError, notFound, teamMemberNames, unauthorized, validation, type ServiceContext } from '@shadestack/plugin-sdk/server'
-import { getCollection } from '@shadestack/plugin-sdk/shared'
+import { entryTitle, forbidden, getEntry, isShadeError, notFound, teamMemberNames, unauthorized, validation, type ServiceContext } from '@shadestack/module-sdk/server'
+import { getCollection } from '@shadestack/module-sdk/shared'
 import '../shared/actions.ts'
 import type { Person } from '../shared/schema.ts'
 
 /*
- * What the editorial plugin's services share: the action names of an entry's collection, who is asking, an entry's
+ * What the editorial module's services share: the action names of an entry's collection, who is asking, an entry's
  * state now, and team members' names.
  */
 
@@ -14,7 +14,7 @@ export type Verb = 'read' | 'update' | 'publish'
 export const actionOn = (collection: string, verb: Verb) => `collections.${collection}.${verb}` as const
 
 /**
- * A team member, signed in: UNAUTHORIZED without anyone, FORBIDDEN for a plugin, a program or core's own work, which
+ * A team member, signed in: UNAUTHORIZED without anyone, FORBIDDEN for a module, a program or core's own work, which
  * act as themselves (a queue and a badge are a person's).
  */
 export function assertPerson(ctx: ServiceContext): void {

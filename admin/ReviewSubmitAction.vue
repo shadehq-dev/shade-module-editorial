@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { PluginEntrySlotProps } from '@shadestack/plugin-sdk/shared'
+import type { ModuleEntrySlotProps } from '@shadestack/module-sdk/shared'
 import type { ReviewRequest } from '../shared/schema'
 
 /**
@@ -8,7 +8,7 @@ import type { ReviewRequest } from '../shared/schema'
  * reviewed is what was typed. Below 2xl it shows its icon; its name stays for screen readers and the tooltip.
  */
 // The props spelt out: the build compiles them to runtime props, which it cannot from a type of another package.
-const props: PluginEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
+const props: ModuleEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
 const emit = defineEmits<{ changed: [] }>()
 
 const { t } = useI18n()

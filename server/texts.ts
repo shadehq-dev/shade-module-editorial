@@ -1,10 +1,10 @@
 import { createHash } from 'node:crypto'
-import { stableJson } from '@shadestack/plugin-sdk/server'
-import { isTranslatable, type FieldDescriptor } from '@shadestack/plugin-sdk/shared'
+import { stableJson } from '@shadestack/module-sdk/server'
+import { isTranslatable, type FieldDescriptor } from '@shadestack/module-sdk/shared'
 
 /*
  * An entry's translatable texts and their fingerprints (decision 0008 point 7.1): groups by their members, repeater
- * items by their place in the list. (Core's own translation state named items by id; the plugin hears saves through
+ * items by their place in the list. (Core's own translation state named items by id; the module hears saves through
  * their events, whose view of a version gives its items ids of that version only, so a place is what stays the same.)
  */
 

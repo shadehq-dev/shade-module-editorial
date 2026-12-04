@@ -1,8 +1,8 @@
 import * as z from 'zod'
-import { Id } from '@shadestack/plugin-sdk/shared'
+import { Id } from '@shadestack/module-sdk/shared'
 
 /*
- * The editorial plugin's input schemas and answers (SHADE decision editorial:0001, moved out of core in batch E4): scheduled
+ * The editorial module's input schemas and answers (SHADE decision editorial:0001, moved out of core in batch E4): scheduled
  * publishing, review requests, releases, translation state and comment threads. Browser-safe: the admin's screens use
  * the types.
  */

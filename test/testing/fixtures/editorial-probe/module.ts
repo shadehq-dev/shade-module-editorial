@@ -1,12 +1,12 @@
-import { definePlugin } from '@shadestack/plugin-sdk/server'
-import { defineCollection } from '@shadestack/plugin-sdk/shared'
+import { defineModule } from '@shadestack/module-sdk/server'
+import { defineCollection } from '@shadestack/module-sdk/shared'
 import { collectionTables } from './server/collections.generated.sql.ts'
 
 /**
- * A fixture of the editorial plugin's tests: collections to schedule, review, release and translate, with drafts
+ * A fixture of the editorial module's tests: collections to schedule, review, release and translate, with drafts
  * (`pages` with a group, `posts`), a singleton with a repeater (`menu`) and one without drafts (`notes`). No instance
- * ever has it. Its tables: `pnpm exec shade-plugin collections` here, then
- * `pnpm exec drizzle-kit generate --config test/testing/fixtures/editorial-probe/drizzle.config.ts` from the plugin's folder.
+ * ever has it. Its tables: `pnpm exec shade-module collections` here, then
+ * `pnpm exec drizzle-kit generate --config test/testing/fixtures/editorial-probe/drizzle.config.ts` from the module's folder.
  */
 export const pages = defineCollection({
   slug: 'editorial-probe-pages',
@@ -59,7 +59,7 @@ export const POSTS = posts.slug
 export const MENU = menu.slug
 export const NOTES = notes.slug
 
-export default definePlugin({
+export default defineModule({
   name: 'editorial-probe',
   version: '0.1.0',
   shade: '*',

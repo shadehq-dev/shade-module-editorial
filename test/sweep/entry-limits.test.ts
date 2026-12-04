@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { createEntry, saveEntry } from '@shadestack/plugin-sdk/server'
-import { setCustomRoles, tables } from '@shadestack/plugin-sdk/testing'
+import { createEntry, saveEntry } from '@shadestack/module-sdk/server'
+import { setCustomRoles, tables } from '@shadestack/module-sdk/testing'
 import { createThread } from '../../server/comments.ts'
 import { approveReview, submitForReview } from '../../server/reviews.ts'
 import { createSchedule } from '../../server/schedules.ts'
 import { markTranslationDone } from '../../server/translations.ts'
-import { PAGES } from '../testing/fixtures/editorial-probe/plugin.ts'
+import { PAGES } from '../testing/fixtures/editorial-probe/module.ts'
 import { editorialInstance, inMinutes, type Actor, type Editorial } from '../testing/instance.ts'
 
 /*
