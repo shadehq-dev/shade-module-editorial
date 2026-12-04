@@ -10,8 +10,8 @@ describe('editorial manifest', () => {
 
   it('keeps releases from the AI and from plugins, and gives the AI only its tools\' actions', () => {
     expect(editorial.permissions?.actions).toMatchObject({
-      'editorial.releases.read': ['never-plugin', 'never-ai'],
-      'editorial.releases.manage': ['never-plugin', 'never-ai']
+      'editorial.releases.read': ['never-package', 'never-ai'],
+      'editorial.releases.manage': ['never-package', 'never-ai']
     })
     expect(editorial.permissions?.grants?.ai).toEqual(['editorial.ai.read', 'editorial.ai.write'])
     // Nothing that schedules, approves, publishes, manages releases or marks translations done.

@@ -7,9 +7,9 @@ import type { CollectionAction } from '@shadestack/module-sdk/shared'
  */
 export const EDITORIAL_ACTIONS = {
   /** See the releases and what is in them. */
-  'editorial.releases.read': ['never-plugin', 'never-ai'],
+  'editorial.releases.read': ['never-package', 'never-ai'],
   /** Create releases, change what is in them, publish or schedule them. Publishing also needs each item's publish permission. */
-  'editorial.releases.manage': ['never-plugin', 'never-ai'],
+  'editorial.releases.manage': ['never-package', 'never-ai'],
   /**
    * The AI's tools (MCP): reading schedules, review requests, releases, out-of-date translations and comment threads,
    * each only of collections the AI may read itself.

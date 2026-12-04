@@ -20,7 +20,7 @@ export const actionOn = (collection: string, verb: Verb) => `collections.${colle
 export function assertPerson(ctx: ServiceContext): void {
   const actor = ctx.actor
   if (!actor) throw unauthorized()
-  if (actor.role === 'plugin' || actor.role === 'system' || actor.role === 'program') throw forbidden({ key: 'editorial.errors.peopleOnly' }, 'Only a signed-in team member may do this')
+  if (actor.role === 'package' || actor.role === 'system' || actor.role === 'program') throw forbidden({ key: 'editorial.errors.peopleOnly' }, 'Only a signed-in team member may do this')
 }
 
 /** The entry now, for the editorial parts: its title and versions. */

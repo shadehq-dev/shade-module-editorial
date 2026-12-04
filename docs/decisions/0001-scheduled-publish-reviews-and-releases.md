@@ -82,7 +82,7 @@ README.
     point 31).
 18. **Permissions.** Reading and managing releases are admins' and editors'; never the `ai` role, never over MCP, never
     grantable to a plugin ([0011](https://github.com/shadehq-dev/shade/blob/main/docs/decisions/0011-trusted-and-untrusted-plugins.md):
-    `never-ai` and `never-plugin`). Publishing also needs the publish permission of every item, checked per item: a
+    `never-ai` and `never-package`). Publishing also needs the publish permission of every item, checked per item: a
     custom role that may publish only posts cannot publish a release with a page in it.
 19. **Audited**: creating, updating, deleting, adding, removing and publishing, and each item's own publish entry noted
     with the release's name.
@@ -120,7 +120,7 @@ Rows 1 to 12 are proven in the editorial plugin (`shade-plugin-editorial`: `test
 | A plugin acting as itself using the review queue | The plugin role is refused | `reviews.test.ts`: "a writer submits, a reviewer approves: the submitted version is published, by the reviewer" (a plugin's actor gets FORBIDDEN for the queue) |
 | A release half published | One transaction (`publishMany`); nothing goes live when one item fails | `releases.test.ts`: "publishes and unpublishes everything in it at once, with rebuilds and hooks after the commit", "publishes nothing when one item cannot go live, and says which and why"; e2e `releases.spec.ts`: "pages and an entry added to a release go live together" |
 | An item with no publish permission going live in a release | Checked per item | `releases.test.ts`: "publishes nothing when one item cannot go live, and says which and why" (a custom role that may publish pages only) |
-| The AI, MCP or a plugin managing releases | `editorial.releases.*` are `never-ai` and `never-plugin` | `releases.test.ts`: "keeps an item in one open release, and refuses the ai role" |
+| The AI, MCP or a plugin managing releases | `editorial.releases.*` are `never-ai` and `never-package` | `releases.test.ts`: "keeps an item in one open release, and refuses the ai role" |
 | A scheduled release running with rights the team member lost | Runs as the team member with their rights then | `releases.test.ts`: "goes live at a set time through the scheduler, as the editor who scheduled it" |
 | A scheduled publish run twice by two replicas | One keyed job per schedule; the row is claimed before it runs | `schedules.test.ts`: "claims a schedule before it runs: two runs at once publish once, a stale claim is run again, a fresh one is not"; `shade/test/kernel/queue/plugin-jobs.test.ts`: "moves a waiting job by its key to a new time, and cancels it by its key (E4 D6: scheduled publishes as keyed jobs)" |
 | The AI's changes going live unseen | They stay drafts; a person publishes them from the AI changes screen, as themselves | `shade/test/contract/ai-publish-guarantee.test.ts`: "refuses a direct publish to the AI and to every token it has", "refuses a batch publish to the AI and to every token it has"; `shade/test/features/ai/server/ai-changes.test.ts`; e2e `ai-changes.spec.ts`: "publishes a change an AI client made, as the person who approves it" |
