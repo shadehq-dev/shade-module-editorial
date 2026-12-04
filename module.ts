@@ -32,7 +32,7 @@ export * from './shared/schema.ts'
 export default defineModule({
   name: 'editorial',
   version: '0.1.0',
-  shade: '^0.1.0',
+  shade: '^0.1.0-next.0',
   description: 'Scheduled publishing, review requests, releases, translation state and comment threads for entries.',
 
   // What it may do (SHADE decision 0011): its admin routes; one keyed job per pending schedule; hearing entries saved
