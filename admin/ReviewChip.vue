@@ -13,7 +13,7 @@ const emit = defineEmits<{ changed: [] }>()
 const { t } = useI18n()
 const toast = useToast()
 // The same key as Submit for review's: submitting there shows here at once.
-const { data: requests, refresh } = await useFetch<ReviewRequest[]>('/api/plugins/editorial/reviews/for', {
+const { data: requests, refresh } = await useFetch<ReviewRequest[]>('/api/packages/editorial/reviews/for', {
   key: `editorial:reviews:${props.collection}:${props.entry.id}`,
   query: { collection: props.collection, id: props.entry.id },
   default: () => []
@@ -30,7 +30,7 @@ const look = computed(() => {
 async function withdraw() {
   if (!latest.value) return
   try {
-    await $fetch(`/api/plugins/editorial/reviews/${latest.value.id}/withdraw`, { method: 'POST' })
+    await $fetch(`/api/packages/editorial/reviews/${latest.value.id}/withdraw`, { method: 'POST' })
     await refresh()
     emit('changed')
   } catch (error) {

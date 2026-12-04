@@ -13,7 +13,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{ changed: [count: number] }>()
 
-const API = '/api/plugins/editorial'
+const API = '/api/packages/editorial'
 const { t } = useI18n()
 const toast = useToast()
 

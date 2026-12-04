@@ -9,7 +9,7 @@ import type { ReviewRequest } from '../shared/schema'
  * the reviewer) or sent back with a comment, which the writer sees on the entry. The AI's changes are reviewed on
  * SHADE's own AI changes screen, linked here.
  */
-const API = '/api/plugins/editorial'
+const API = '/api/packages/editorial'
 const { t } = useI18n()
 const toast = useToast()
 const can = useCan()

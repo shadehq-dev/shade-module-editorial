@@ -6,7 +6,7 @@ import type { ReviewRequest } from '../shared/schema'
  * sent it and when, linked to the queue; or that nothing waits. It was core's dashboard module before E4.
  */
 const { t } = useI18n()
-const { data, error } = await useFetch<ReviewRequest[]>('/api/plugins/editorial/reviews', { key: 'editorial:dashboard:reviews', default: () => [] })
+const { data, error } = await useFetch<ReviewRequest[]>('/api/packages/editorial/reviews', { key: 'editorial:dashboard:reviews', default: () => [] })
 const waiting = computed(() => data.value.slice(0, 5))
 </script>
 

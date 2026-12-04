@@ -7,7 +7,7 @@ import type { UpcomingSchedule } from '../shared/schema'
  * "Scheduled and waiting" on the dashboard (decision 0012 point 22): how many review requests wait for you, and what is
  * scheduled to go live or come off next (of what you may read), each linked to its entry or release.
  */
-const API = '/api/plugins/editorial'
+const API = '/api/packages/editorial'
 const { t } = useI18n()
 const { data: reviews } = await useFetch<{ count: number }>(`${API}/reviews/count`, { key: 'editorial:dashboard:review-count', default: () => ({ count: 0 }) })
 const { data: upcoming, error } = await useFetch<UpcomingSchedule[]>(`${API}/schedules/upcoming`, { key: 'editorial:dashboard:upcoming', default: () => [] })

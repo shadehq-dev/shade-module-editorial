@@ -8,7 +8,7 @@ import type { Release } from '../shared/schema'
  * Releases (decision editorial:0001), at /plugins/editorial/releases: open ones, with how many entries they hold and when they go
  * live, and the ones published before. *New release* starts one; entries are added from their editor.
  */
-const API = '/api/plugins/editorial'
+const API = '/api/packages/editorial'
 const { t } = useI18n()
 const can = useCan()
 useSeoMeta({ title: () => t('editorial.releases.title') })

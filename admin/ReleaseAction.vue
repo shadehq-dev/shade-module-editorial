@@ -10,7 +10,7 @@ import type { Release, ReleaseEntryAction, ReleaseMembership, ReleaseWithItems }
 const props: ModuleEntrySlotProps = defineProps<{ collection: string, entry: { readonly id: string, readonly data: Readonly<Record<string, unknown>>, readonly meta: object }, canPublish: boolean, dirty: boolean }>()
 const emit = defineEmits<{ changed: [] }>()
 
-const API = '/api/plugins/editorial'
+const API = '/api/packages/editorial'
 const { t } = useI18n()
 const toast = useToast()
 const { data: membership, refresh } = await useFetch<ReleaseMembership | null>(`${API}/releases/for`, {

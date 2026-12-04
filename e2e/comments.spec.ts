@@ -37,6 +37,6 @@ test('starts a thread on a page, replies, resolves it and deletes a reply', asyn
   await expect(page.getByTestId('comments-chip')).toHaveCount(0)
   await panel.getByRole('switch', { name: 'Show resolved threads' }).click()
   await expect(thread).toContainText('Resolved by')
-  const threads = await (await page.request.get('/api/plugins/editorial/threads', { params: { collection: PAGES, id } })).json() as { resolvedAt: string | null }[]
+  const threads = await (await page.request.get('/api/packages/editorial/threads', { params: { collection: PAGES, id } })).json() as { resolvedAt: string | null }[]
   expect(threads).toMatchObject([{ resolvedAt: expect.any(String) }])
 })

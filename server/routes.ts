@@ -26,7 +26,7 @@ import { cancelSchedule, createSchedule, listSchedules, listUpcoming } from './s
 import { markTranslationDone, outdatedOf, translationColumn } from './translations.ts'
 
 /*
- * Thin: parse, call the service, return. Every route is a session route of the admin (`/api/plugins/editorial/*`),
+ * Thin: parse, call the service, return. Every route is a session route of the admin (`/api/packages/editorial/*`),
  * run with the team member's own rights; each service checks them. Scheduling starts a member run, so it takes a
  * signed-in session, never a token.
  */
