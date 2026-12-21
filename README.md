@@ -71,7 +71,7 @@ editor). The tables are `editorial_schedules`, `editorial_review_requests`, `edi
 `editorial_release_entries`; the routes are under `/api/packages/editorial`.
 
 Scheduling takes its time zone from Site settings, *Time zone* (Europe/Amsterdam by default). The Reviews screen's and the
-AI changes screen's *Open in editor* leads to the collection's own editor when it names one (`admin.editorRoute`), else to
+AI changes screen's *Open in editor* leads to the collection's own editor when it names one (`dash.editorRoute`), else to
 its form.
 
 ## Code
@@ -84,7 +84,7 @@ its form.
   `server/previews.ts`, `server/kept-versions.ts`, `server/translations.ts` with `server/texts.ts`,
   `server/comments.ts`, `server/trash.ts`, `server/mcp.ts`, and the routes in `server/routes.ts`
   (`/api/packages/editorial/*`).
-- `admin/`: the pages, widgets and entry slots; texts in `admin/locales/{en,nl}.json`.
+- `dash/`: the pages, widgets and entry slots; texts in `dash/locales/{en,nl}.json`.
 
 ## Tests
 
