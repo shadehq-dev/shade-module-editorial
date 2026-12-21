@@ -76,7 +76,7 @@ its form.
 
 ## Code
 
-- `module.ts`: the manifest (capabilities `http`, `queue`, `subscribe`, `adminPlaces`).
+- `module.ts`: the manifest (capabilities `http`, `queue`, `subscribe`, `dashPlaces`).
 - `server/editorial.sql.ts`: the tables (`editorial_schedules`, `editorial_review_requests`, `editorial_releases`,
   `editorial_release_entries`, `editorial_outdated_translations`, `editorial_text_marks`, `editorial_threads`,
   `editorial_comments`, `editorial_trashed_entries`); `pnpm db:generate` writes `migrations/`.

@@ -41,7 +41,7 @@ export default defineModule({
     http: {},
     queue: { queues: { [PUBLISH_JOB]: { retries: 5, backoffMs: 60_000, concurrency: 2, timeoutMs: 55_000 } }, data: { purpose: 'editorial.privacy.jobs', personal: 'none' } },
     subscribe: {},
-    adminPlaces: {}
+    dashPlaces: {}
   },
 
   db: {
