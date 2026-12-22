@@ -119,7 +119,7 @@ export async function countReviewQueue(ctx: ServiceContext): Promise<number> {
 }
 
 /**
- * The newest 20 requests waiting for this reviewer, for SHADE's Inbox (the `admin.inbox` source): the entry's title,
+ * The newest 20 requests waiting for this reviewer, for SHADE's Inbox (the `dash.inbox` source): the entry's title,
  * who submitted it and their note, each opening the review queue. Any signed-in team member.
  */
 export async function reviewInbox(ctx: ServiceContext): Promise<ModuleInboxItems> {

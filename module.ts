@@ -73,12 +73,12 @@ export default defineModule({
     }
   },
 
-  admin: {
-    locales: 'admin/locales',
+  dash: {
+    locales: 'dash/locales',
     pages: [
-      { path: '/modules/editorial/reviews', name: 'editorial-reviews', file: 'admin/ReviewsPage.vue' },
-      { path: '/modules/editorial/releases', name: 'editorial-releases', file: 'admin/ReleasesPage.vue' },
-      { path: '/modules/editorial/releases/:id', name: 'editorial-release', file: 'admin/ReleasePage.vue' }
+      { path: '/modules/editorial/reviews', name: 'editorial-reviews', file: 'dash/ReviewsPage.vue' },
+      { path: '/modules/editorial/releases', name: 'editorial-releases', file: 'dash/ReleasesPage.vue' },
+      { path: '/modules/editorial/releases/:id', name: 'editorial-release', file: 'dash/ReleasePage.vue' }
     ],
     sidebar: [
       { label: 'editorial.sidebar.reviews', icon: 'i-lucide-list-checks', to: '/modules/editorial/reviews', requires: 'content.read', badge: '/badge', section: 'content' },
@@ -89,24 +89,24 @@ export default defineModule({
       { id: 'reviews', label: 'editorial.sidebar.reviews', icon: 'i-lucide-list-checks', requires: 'content.read', count: '/reviews/count', items: '/reviews/inbox', to: '/modules/editorial/reviews' }
     ],
     widgets: [
-      { id: 'waiting-for-review', label: 'editorial.widgets.reviews', description: 'editorial.widgets.reviewsDescription', file: 'admin/ReviewsWidget.vue', requires: 'content.read', size: 'medium', sizes: ['small', 'medium'] },
-      { id: 'scheduled', label: 'editorial.widgets.scheduled', description: 'editorial.widgets.scheduledDescription', file: 'admin/ScheduledWidget.vue', requires: 'content.read', size: 'medium', sizes: ['small', 'medium'] }
+      { id: 'waiting-for-review', label: 'editorial.widgets.reviews', description: 'editorial.widgets.reviewsDescription', file: 'dash/ReviewsWidget.vue', requires: 'content.read', size: 'medium', sizes: ['small', 'medium'] },
+      { id: 'scheduled', label: 'editorial.widgets.scheduled', description: 'editorial.widgets.scheduledDescription', file: 'dash/ScheduledWidget.vue', requires: 'content.read', size: 'medium', sizes: ['small', 'medium'] }
     ],
     entryActions: [
-      { id: 'schedule', file: 'admin/ScheduleAction.vue', requires: 'content.read' },
-      { id: 'release', file: 'admin/ReleaseAction.vue', requires: 'editorial.releases.manage' },
-      { id: 'review-submit', file: 'admin/ReviewSubmitAction.vue', requires: 'content.read' }
+      { id: 'schedule', file: 'dash/ScheduleAction.vue', requires: 'content.read' },
+      { id: 'release', file: 'dash/ReleaseAction.vue', requires: 'editorial.releases.manage' },
+      { id: 'review-submit', file: 'dash/ReviewSubmitAction.vue', requires: 'content.read' }
     ],
     // Translation state and comment threads beside every collection's editor; their chips say the state in short.
     panels: [
-      { id: 'translations', label: 'editorial.panels.translations', file: 'admin/TranslationsPanel.vue', requires: 'content.read' },
-      { id: 'comments', label: 'editorial.panels.comments', file: 'admin/CommentsPanel.vue', requires: 'content.read' }
+      { id: 'translations', label: 'editorial.panels.translations', file: 'dash/TranslationsPanel.vue', requires: 'content.read' },
+      { id: 'comments', label: 'editorial.panels.comments', file: 'dash/CommentsPanel.vue', requires: 'content.read' }
     ],
     entryChips: [
-      { id: 'release', file: 'admin/ReleaseChip.vue', requires: 'editorial.releases.read' },
-      { id: 'review', file: 'admin/ReviewChip.vue', requires: 'content.read' },
-      { id: 'translations', file: 'admin/TranslationsChip.vue', requires: 'content.read' },
-      { id: 'comments', file: 'admin/CommentsChip.vue', requires: 'content.read' }
+      { id: 'release', file: 'dash/ReleaseChip.vue', requires: 'editorial.releases.read' },
+      { id: 'review', file: 'dash/ReviewChip.vue', requires: 'content.read' },
+      { id: 'translations', file: 'dash/TranslationsChip.vue', requires: 'content.read' },
+      { id: 'comments', file: 'dash/CommentsChip.vue', requires: 'content.read' }
     ],
     entryColumns: [
       {
